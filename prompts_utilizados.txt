@@ -179,6 +179,30 @@ Resultado — 5 melhorias implementadas:
   - Ficheiros modificados: news.py, ai_feature.py, app.js, style.css,
     index.html, login.html, register.html, favorites.html, settings.html
 
+Prompt 10 (Comparação de APIs de notícias):
+"Qual delas é a melhor para o programa e porquê? NewsAPI.org, GNews API,
+ Currents API, NewsData.io"
+
+Resultado:
+  - Análise comparativa das 4 APIs em critérios: pedidos/dia, categorias,
+    filtros de qualidade, CORS, atraso, paginação
+  - Conclusão: NewsData.io é a melhor escolha por oferecer prioritydomain=top
+    (fontes de alta qualidade), removeduplicate=1, 17 categorias, sem
+    restrições de CORS, e tempo real sem atrasos
+
+Prompt 11 (Prompt para Flash UI do Google AI Studio):
+"Escreva um prompt para o Flash UI do AI Studio da Google crie uma UI
+ perfeita para este projecto."
+
+Resultado:
+  - Gerado prompt detalhado para o Flash UI com descrição completa de:
+    * 5 páginas (index, login, register, favorites, settings)
+    * Modal de onboarding com chips de categorias
+    * Design system (cores, fontes, modo escuro/claro)
+    * Componentes reutilizáveis (toasts, spinners, badges)
+    * Especificações responsive (desktop, tablet, mobile)
+    * Footer com créditos do grupo
+
 ================================================================================
 FIM DOS PROMPTS
 ================================================================================
