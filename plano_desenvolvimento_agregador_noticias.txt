@@ -1,0 +1,652 @@
+================================================================================
+  PLANO DE DESENVOLVIMENTO — AGREGADOR DE NOTÍCIAS INTELIGENTE
+  Lab #03 – Parte 2 | Engenharia de Software II | ISPTEC 2025/2026
+  Ferramenta Alvo: Claude Opus 4.6 via Google Antigravity
+================================================================================
+
+NOTA GERAL:
+  - Toda a geração de código será feita via prompts enviados ao Claude Opus 4.6
+  - O grupo actua como arquitecto e curador; a IA gera a implementação
+  - Abordagem incremental: cada bloco é testado antes de avançar para o próximo
+  - Commits apenas nos pontos marcados com [COMMIT]
+  - A UI será funcional mas minimalista; estética avançada é etapa posterior
+
+================================================================================
+  FASE 0 — PREPARAÇÃO E ESTRUTURA BASE
+================================================================================
+
+BLOCO 0.1 — Estrutura de Pastas e Ambiente
+-------------------------------------------
+Objectivo:
+  Criar a estrutura de directórios do projecto e configurar o ambiente Python.
+
+Estratégia:
+  Pedir à IA que gere um script shell (ou comandos) que crie a estrutura completa
+  de pastas. Em seguida, gerar o ficheiro requirements.txt com todas as dependências
+  necessárias (Flask, bcrypt, requests, python-dotenv, sqlite3 já incluído no Python).
+
+Estrutura esperada:
+  /news-aggregator
+    /frontend
+      index.html
+      login.html
+      register.html
+      favorites.html
+      style.css
+      app.js
+    /backend
+      app.py               ← ficheiro principal Flask
+      auth.py              ← autenticação
+      news.py              ← consumo da API
+      categories.py        ← gestão de categorias
+      favorites.py         ← gestão de favoritos
+    /database
+      schema.sql           ← definição das tabelas
+      db.py                ← inicialização e conexão à BD
+    /utils
+      ai_feature.py        ← funcionalidade inteligente
+      error_handler.py     ← tratamento padronizado de erros
+    .env                   ← chaves de API (nunca versionado)
+    .gitignore
+    requirements.txt
+    README.md
+
+Passos de execução:
+  1. Pedir à IA a estrutura de pastas completa
+  2. Pedir o ficheiro .gitignore adequado para Python/Flask
+  3. Pedir o requirements.txt com todas as dependências
+  4. Criar ambiente virtual Python: python -m venv venv
+  5. Instalar dependências: pip install -r requirements.txt
+
+Teste desta fase:
+  - Verificar que todas as pastas existem
+  - Verificar que o ambiente virtual activa sem erros
+  - Verificar que todas as dependências instalam sem conflitos
+
+[COMMIT] "feat: estrutura base do projecto e ambiente configurado"
+
+--------------------------------------------------------------------------------
+
+BLOCO 0.2 — Escolha e Configuração da API de Notícias
+------------------------------------------------------
+Objectivo:
+  Seleccionar a API de notícias mais adequada e configurar as credenciais.
+
+Estratégia:
+  Recomenda-se o NewsData.io pelo bom número de categorias (17) e porque suporta
+  pedidos suficientes para desenvolvimento. Como alternativa sólida, NewsAPI.org.
+  A chave de API deve ser guardada no ficheiro .env e nunca no código.
+
+Formato do .env:
+  NEWS_API_KEY=<chave_aqui>
+  NEWS_API_URL=https://newsdata.io/api/1/news
+  SECRET_KEY=<chave_secreta_flask>
+  DB_PATH=database/aggregator.db
+
+Passos de execução:
+  1. Registar na API escolhida e obter chave gratuita
+  2. Testar manualmente um pedido via browser ou curl para confirmar funcionamento
+  3. Pedir à IA que gere o módulo de carregamento de variáveis de ambiente com python-dotenv
+
+Teste desta fase:
+  - Fazer um pedido de teste manual à API com a chave obtida
+  - Confirmar que o formato JSON de resposta contém: título, descrição, fonte, data, URL, imagem
+
+================================================================================
+  FASE 1 — BASE DE DADOS E AUTENTICAÇÃO
+================================================================================
+
+BLOCO 1.1 — Schema e Inicialização da Base de Dados
+----------------------------------------------------
+Objectivo:
+  Criar as tabelas SQLite para utilizadores, preferências e favoritos.
+
+Estratégia:
+  Pedir à IA o ficheiro schema.sql com as tabelas necessárias e um módulo db.py
+  que inicializa a base de dados automaticamente se não existir.
+
+Tabelas necessárias:
+  users (id, full_name, email, password_hash, created_at)
+  preferences (id, user_id, category, created_at)
+  favorites (id, user_id, article_url, title, description, source, published_at, image_url, saved_at)
+
+Prompt sugerido para a IA:
+  "Gera o ficheiro schema.sql com as tabelas users, preferences e favorites para
+   um agregador de notícias em SQLite. Inclui também um módulo db.py em Python
+   com função get_db() que retorna uma conexão e função init_db() que cria as
+   tabelas se não existirem."
+
+Passos de execução:
+  1. Gerar schema.sql via IA
+  2. Gerar db.py via IA
+  3. Testar criação da base de dados executando init_db()
+
+Teste desta fase:
+  - Executar init_db() e verificar que o ficheiro .db é criado
+  - Usar um cliente SQLite (ex: DB Browser) para confirmar que as tabelas existem
+  - Inserir e ler uma linha de teste em cada tabela
+
+[COMMIT] "feat: schema da base de dados e módulo de conexão SQLite"
+
+--------------------------------------------------------------------------------
+
+BLOCO 1.2 — Sistema de Autenticação (Backend)
+---------------------------------------------
+Objectivo:
+  Implementar registo, login e logout com sessões Flask e passwords com hash bcrypt.
+
+Estratégia:
+  Pedir à IA o módulo auth.py com as funções de registo, login e logout,
+  e as respectivas rotas no app.py. As passwords nunca podem ser guardadas
+  em texto simples — usar bcrypt obrigatoriamente.
+
+Rotas a implementar:
+  POST /api/auth/register  ← recebe nome, email, password
+  POST /api/auth/login     ← recebe email, password; devolve sessão
+  POST /api/auth/logout    ← termina sessão
+  GET  /api/auth/me        ← devolve dados do utilizador autenticado
+
+Prompt sugerido para a IA:
+  "Gera um módulo auth.py para Flask com funções de registo (hash bcrypt),
+   login com verificação de credenciais, logout com destruição de sessão, e
+   um decorador @login_required para proteger rotas. Inclui validação de email
+   e password (mínimo 6 caracteres). Devolve respostas em JSON."
+
+Passos de execução:
+  1. Gerar auth.py via IA
+  2. Integrar rotas no app.py principal
+  3. Testar cada rota com curl ou Postman
+
+Testes desta fase:
+  - Registar utilizador com email válido → deve retornar 201
+  - Registar com email já existente → deve retornar erro 409
+  - Login com credenciais correctas → deve retornar 200 e sessão activa
+  - Login com password errada → deve retornar 401
+  - Aceder a rota protegida sem sessão → deve retornar 403
+  - Logout → deve destruir sessão
+
+[COMMIT] "feat: sistema de autenticação com bcrypt e sessões Flask"
+
+================================================================================
+  FASE 2 — CONSUMO DA API DE NOTÍCIAS
+================================================================================
+
+BLOCO 2.1 — Módulo de Consumo da API
+-------------------------------------
+Objectivo:
+  Criar um módulo Python que comunica com a API de notícias e normaliza os dados.
+
+Estratégia:
+  Pedir à IA um módulo news.py que encapsula todos os pedidos à API. O módulo
+  deve normalizar a resposta para um formato interno independente da API escolhida,
+  facilitando uma futura troca de fornecedor. Deve também tratar todos os erros
+  esperados.
+
+Formato normalizado de artigo (interno):
+  {
+    "title": str,
+    "description": str,
+    "source": str,
+    "published_at": str (ISO 8601),
+    "url": str,
+    "image_url": str | null,
+    "category": str | null
+  }
+
+Rotas backend a implementar:
+  GET /api/news?category=<cat>&page=<n>   ← lista de notícias paginada
+  GET /api/news/categories                ← lista de categorias disponíveis
+
+Prompt sugerido para a IA:
+  "Gera um módulo news.py em Python para consumir a NewsData.io API. A função
+   get_news(category=None, page=1) deve fazer o pedido HTTP, tratar erros
+   (chave inválida, limite excedido, timeout, sem ligação), e devolver uma lista
+   de artigos normalizados com campos: title, description, source, published_at,
+   url, image_url, category. Usa python-dotenv para a chave de API."
+
+Passos de execução:
+  1. Gerar news.py via IA
+  2. Testar chamada directa à função get_news() no Python shell
+  3. Integrar as rotas /api/news no app.py
+
+Testes desta fase:
+  - get_news() sem filtro → deve retornar lista de artigos
+  - get_news(category="technology") → deve retornar artigos da categoria
+  - Simular chave inválida → deve retornar erro tratado (não crash)
+  - Simular sem ligação (desligar rede) → deve retornar mensagem de erro amigável
+  - Verificar que todos os campos do formato normalizado estão presentes
+
+[COMMIT] "feat: módulo de consumo da API de notícias com tratamento de erros"
+
+================================================================================
+  FASE 3 — PREFERÊNCIAS, FAVORITOS E PERSONALIZAÇÃO
+================================================================================
+
+BLOCO 3.1 — Gestão de Preferências de Categorias
+-------------------------------------------------
+Objectivo:
+  Permitir que o utilizador autenticado guarde e altere as suas categorias preferidas.
+
+Estratégia:
+  Pedir à IA o módulo categories.py com as funções CRUD para preferências,
+  e as respectivas rotas REST.
+
+Rotas a implementar:
+  GET  /api/preferences          ← lista categorias preferidas do utilizador
+  POST /api/preferences          ← guarda/actualiza lista de categorias preferidas
+  DELETE /api/preferences/<cat>  ← remove uma categoria específica
+
+Passos de execução:
+  1. Gerar categories.py via IA
+  2. Integrar rotas no app.py
+  3. Testar com utilizador autenticado
+
+Testes desta fase:
+  - Guardar preferências → confirmar na BD
+  - Ler preferências → deve devolver exactamente o que foi guardado
+  - Actualizar preferências → deve reflectir a nova lista
+  - Aceder sem autenticação → deve retornar 403
+
+--------------------------------------------------------------------------------
+
+BLOCO 3.2 — Gestão de Favoritos
+--------------------------------
+Objectivo:
+  Permitir que o utilizador marque, remova e liste artigos favoritos.
+
+Estratégia:
+  Pedir à IA o módulo favorites.py com as funções de adicionar, remover e listar
+  favoritos. O artigo completo (todos os campos normalizados) deve ser guardado
+  na BD, pois a API pode não ter o artigo mais tarde.
+
+Rotas a implementar:
+  GET    /api/favorites            ← lista artigos favoritos do utilizador
+  POST   /api/favorites            ← adiciona artigo aos favoritos
+  DELETE /api/favorites/<article_id> ← remove artigo dos favoritos
+
+Passos de execução:
+  1. Gerar favorites.py via IA
+  2. Integrar rotas no app.py
+  3. Testar ciclo completo: adicionar → listar → remover
+
+Testes desta fase:
+  - Adicionar artigo favorito → deve aparecer na listagem
+  - Adicionar artigo duplicado → deve retornar erro ou ignorar silenciosamente
+  - Remover favorito → deve desaparecer da listagem
+  - Listar favoritos de utilizador diferente → não deve mostrar dados cruzados
+
+[COMMIT] "feat: gestão de preferências de categorias e favoritos"
+
+--------------------------------------------------------------------------------
+
+BLOCO 3.3 — Lógica de Personalização
+--------------------------------------
+Objectivo:
+  A rota principal de notícias deve priorizar as categorias preferidas do utilizador.
+
+Estratégia:
+  Modificar a rota GET /api/news para, se o utilizador estiver autenticado,
+  buscar primeiro notícias das suas categorias preferidas e depois complementar
+  com notícias gerais. Pedir à IA que implemente esta lógica de intercalação.
+
+Lógica esperada:
+  1. Se utilizador autenticado e tem preferências → buscar notícias dessas categorias primeiro
+  2. Completar feed com notícias gerais
+  3. Se não autenticado → mostrar notícias gerais normalmente
+
+Passos de execução:
+  1. Pedir à IA que modifique a rota GET /api/news para incorporar personalização
+  2. Testar com utilizador com preferências definidas
+  3. Testar com utilizador sem preferências
+  4. Testar sem autenticação
+
+Testes desta fase:
+  - Utilizador com preferência "technology" → primeiros artigos devem ser de tecnologia
+  - Utilizador sem preferências → feed genérico normal
+  - Visitante não autenticado → feed genérico normal
+
+================================================================================
+  FASE 4 — FUNCIONALIDADE INTELIGENTE (100% GRATUITA / LOCAL)
+================================================================================
+
+BLOCO 4.1 — Escolha e Implementação da Funcionalidade IA
+---------------------------------------------------------
+Objectivo:
+  Integrar uma funcionalidade inteligente sem custos. Tudo corre localmente
+  ou usa APIs com plano gratuito permanente, sem necessidade de cartão de crédito.
+
+OPÇÃO RECOMENDADA — ANÁLISE DE SENTIMENTO (VADER + NLTK)
+  Razão:
+    - 100% local, sem API externa, sem conta, sem limite de pedidos
+    - Instala-se com: pip install nltk vaderSentiment
+    - Classifica cada notícia como: Positiva / Negativa / Neutra
+    - Fácil de visualizar no card (ex: ícone 🟢 🔴 🟡 ao lado do título)
+    - Funciona imediatamente para qualquer utilizador
+
+  Bibliotecas:
+    vaderSentiment  ← análise de sentimento em inglês (rápida e precisa)
+    langdetect      ← detectar idioma do artigo (opcional)
+
+  Rota a implementar:
+    POST /api/ai/sentiment  ← recebe {title, description} → devolve {label, score}
+
+  Prompt sugerido para a IA:
+    "Gera um módulo ai_feature.py em Python usando a biblioteca vaderSentiment.
+     A função analyze_sentiment(title, description) deve concatenar título e
+     descrição, calcular o score de sentimento e devolver um dicionário com:
+     label ('Positiva', 'Negativa' ou 'Neutra') e score (float entre -1 e 1).
+     Sem APIs externas. Sem chaves. Tudo local."
+
+OPÇÃO ALTERNATIVA A — RESUMO EXTRACTIVO (biblioteca sumy)
+  Razão:
+    - 100% local, open-source, sem API
+    - Instala-se com: pip install sumy
+    - Gera resumos reais extraindo as frases mais importantes do texto
+    - Funciona mesmo sem internet após instalação
+
+  Prompt sugerido para a IA:
+    "Gera um módulo ai_feature.py em Python usando a biblioteca sumy com o
+     algoritmo LsaSummarizer. A função summarize_article(title, description)
+     deve gerar um resumo de 1-2 frases a partir do texto recebido. Sem APIs.
+     Se o texto for demasiado curto para resumir, retorna o próprio texto."
+
+OPÇÃO ALTERNATIVA B — GOOGLE GEMINI API (plano gratuito permanente)
+  Razão:
+    - Google Gemini tem plano gratuito real (sem cartão de crédito obrigatório)
+    - 1.500 pedidos por dia no plano free (mais do suficiente)
+    - Suporta português nativamente
+    - Requer apenas conta Google (gratuita)
+
+  Como obter a chave:
+    1. Aceder a: https://aistudio.google.com/app/apikey
+    2. Criar chave gratuita com conta Google
+    3. Guardar no .env como: GEMINI_API_KEY=<chave>
+
+  Prompt sugerido para a IA:
+    "Gera um módulo ai_feature.py em Python que chama a API do Google Gemini
+     (modelo gemini-1.5-flash, gratuito) para gerar um resumo de 2 frases em
+     português de um artigo de notícias. Recebe title e description, devolve
+     summary como string. Inclui fallback: se a API falhar, retorna a description
+     truncada a 150 caracteres."
+
+DECISÃO FINAL RECOMENDADA PARA O GRUPO:
+  → Implementar VADER (sentimento) como funcionalidade principal
+    porque é zero configuração, zero custo e demonstra IA de forma visível.
+  → Opcionalmente adicionar Gemini API (plano gratuito) para resumos,
+    se o grupo tiver uma conta Google disponível.
+
+Dependências a adicionar ao requirements.txt:
+  vaderSentiment
+  nltk
+  sumy          (apenas se escolher opção alternativa A)
+
+Passos de execução:
+  1. Instalar dependências: pip install vaderSentiment nltk
+  2. Gerar ai_feature.py via IA com a opção escolhida
+  3. Integrar rota /api/ai/sentiment (ou /summarize) no app.py
+  4. No frontend, mostrar o resultado no card de cada notícia
+
+Testes desta fase:
+  - Título claramente positivo → deve retornar label "Positiva"
+  - Título claramente negativo (ex: "guerra", "crise") → deve retornar "Negativa"
+  - Texto neutro → deve retornar "Neutra"
+  - Texto vazio ou muito curto → não deve crashar (fallback activo)
+  - Verificar que não é feito nenhum pedido de rede (se usar VADER local)
+
+[COMMIT] "feat: funcionalidade inteligente de análise de sentimento (local, gratuita)"
+
+================================================================================
+  FASE 5 — FRONTEND FUNCIONAL (SEM FOCO EM ESTÉTICA)
+================================================================================
+
+BLOCO 5.1 — Páginas HTML Base com UX Funcional
+-----------------------------------------------
+Objectivo:
+  Criar páginas HTML funcionais que consumam o backend via fetch/AJAX.
+  Não é necessário design elaborado nesta fase; foco em UX funcional.
+
+Páginas a criar:
+  login.html     ← formulário email + password + link para registo
+  register.html  ← formulário nome + email + password + confirmação
+  index.html     ← feed de notícias em cards + menu de categorias + botão favoritar
+  favorites.html ← lista de artigos favoritos do utilizador
+  settings.html  ← selecção de categorias preferidas
+
+Estratégia UX (sem UI avançada):
+  - Usar HTML semântico simples (sem frameworks CSS por agora)
+  - Cards de notícias como blocos <div> simples com border
+  - Categorias como botões radio/checkbox nativos
+  - Mensagens de erro inline nos formulários
+  - Navegação via links <a> simples
+
+Prompt sugerido para a IA:
+  "Gera 5 páginas HTML simples para um agregador de notícias: login.html,
+   register.html, index.html (com cards de notícias e filtro por categorias),
+   favorites.html e settings.html. Usa JavaScript vanilla com fetch() para
+   comunicar com o backend Flask em /api/*. Não uses frameworks CSS.
+   Cada card deve ter: título, descrição, fonte, data, link para artigo original
+   e botão 'Favoritar'. A página settings deve ter checkboxes para categorias."
+
+Passos de execução:
+  1. Gerar cada página via IA
+  2. Servir ficheiros estáticos pelo Flask (pasta /frontend)
+  3. Testar fluxo completo: registo → login → ver notícias → favoritar → logout
+
+Testes desta fase:
+  - Fluxo completo de um utilizador novo
+  - Filtrar notícias por categoria via botões
+  - Favoritar um artigo e verificar que aparece em favorites.html
+  - Definir preferências em settings.html e verificar que o feed muda
+  - Clicar "Ver Resumo" e verificar resposta da IA
+  - Testar logout e verificar que redireciona para login
+
+[COMMIT] "feat: frontend funcional com páginas HTML e integração com backend"
+
+================================================================================
+  FASE 6 — INTEGRAÇÃO FINAL E ESTABILIZAÇÃO
+================================================================================
+
+BLOCO 6.1 — Tratamento Global de Erros
+---------------------------------------
+Objectivo:
+  Garantir que nenhum erro inesperado crasha a aplicação ou mostra stack trace ao utilizador.
+
+Estratégia:
+  Pedir à IA que implemente handlers globais de erro no Flask para 404, 500,
+  e erros de autenticação. O frontend deve mostrar mensagens amigáveis.
+
+Passos de execução:
+  1. Gerar error_handler.py via IA
+  2. Registar handlers no app.py
+  3. Testar cenários de erro propositalmente
+
+Testes desta fase:
+  - Aceder a rota inexistente → deve retornar JSON com mensagem amigável
+  - API de notícias offline → frontend deve mostrar "Serviço temporariamente indisponível"
+  - Sessão expirada → deve redirecionar para login com mensagem
+
+--------------------------------------------------------------------------------
+
+BLOCO 6.2 — Testes de Integração End-to-End
+--------------------------------------------
+Objectivo:
+  Validar que todo o sistema funciona em conjunto antes da entrega.
+
+Checklist de testes finais:
+  □ Registo de novo utilizador
+  □ Login com utilizador registado
+  □ Visualização de notícias na página principal
+  □ Filtragem por categoria (mínimo 3 categorias)
+  □ Definição de categorias preferidas
+  □ Feed personalizado reflecte preferências
+  □ Favoritar artigo
+  □ Ver lista de favoritos
+  □ Remover artigo dos favoritos
+  □ Funcionalidade IA (resumo) funciona
+  □ Logout funciona
+  □ Após logout, acesso directo a /index.html redirige para login
+  □ Aplicação não crasha com API offline
+
+[COMMIT] "test: testes de integração concluídos e bugs corrigidos"
+
+================================================================================
+  FASE 7 — DOCUMENTAÇÃO E ENTREGÁVEIS
+================================================================================
+
+BLOCO 7.1 — README.md
+----------------------
+Objectivo:
+  Criar documentação clara de instalação e execução do projecto.
+
+Conteúdo do README:
+  - Identificação do grupo (nomes + responsabilidades)
+  - Requisitos (Python 3.x, pip)
+  - Instruções de instalação passo a passo
+  - Instruções de execução
+  - API de notícias utilizada e link de registo
+  - Funcionalidade inteligente implementada
+  - Extensões opcionais implementadas (se aplicável)
+
+Passos de execução:
+  1. Pedir à IA que gere o README.md com base na estrutura do projecto
+  2. Preencher dados específicos do grupo manualmente
+
+--------------------------------------------------------------------------------
+
+BLOCO 7.2 — Relatório Técnico
+------------------------------
+Conteúdo obrigatório do relatório:
+  1. Descrição geral do sistema
+  2. Arquitectura utilizada (diagrama de componentes)
+  3. API de notícias escolhida e justificação
+  4. Estrutura da base de dados (diagrama ER ou descrição das tabelas)
+  5. Explicação da funcionalidade inteligente
+  6. Instruções de execução
+  7. Reflexão crítica sobre vibecoding
+
+--------------------------------------------------------------------------------
+
+BLOCO 7.3 — Ficheiro de Prompts
+--------------------------------
+Objectivo:
+  Compilar todos os prompts usados durante o desenvolvimento, organizados
+  por funcionalidade, conforme exigido pelo enunciado.
+
+  >> ESTE FICHEIRO É O: prompts_utilizados.txt
+  >> Deve ser criado e actualizado ao longo de todo o desenvolvimento.
+  >> Formato sugerido:
+
+  [FUNCIONALIDADE: Estrutura Base]
+  Prompt 1: "..."
+  Resultado: gerou estrutura de pastas e requirements.txt
+
+  [FUNCIONALIDADE: Base de Dados]
+  Prompt 2: "..."
+  Resultado: gerou schema.sql com 3 tabelas
+
+  ... (continuar para cada bloco)
+
+Passos de execução:
+  1. Manter o ficheiro prompts_utilizados.txt actualizado durante todo o desenvolvimento
+  2. Organizar por funcionalidade no final
+  3. Incluir observações sobre o que foi alterado manualmente após a geração
+
+--------------------------------------------------------------------------------
+
+BLOCO 7.4 — Vídeo de Demonstração
+-----------------------------------
+Guião sugerido (máximo 5 minutos):
+  00:00 — Introdução do grupo e do projecto
+  00:30 — Registo de novo utilizador
+  01:00 — Login e visualização do feed
+  01:30 — Filtro por categorias
+  02:00 — Definição de preferências e feed personalizado
+  02:30 — Favoritar artigos e ver lista de favoritos
+  03:00 — Demonstração da funcionalidade IA (resumo)
+  03:30 — Logout
+  04:00 — Breve explicação da arquitectura e estrutura de código
+  04:30 — Reflexão sobre vibecoding
+
+[COMMIT] "docs: readme, relatório técnico e ficheiro de prompts"
+
+================================================================================
+  RESUMO DOS COMMITS DO PROJECTO
+================================================================================
+
+  [COMMIT 1] "feat: estrutura base do projecto e ambiente configurado"
+  [COMMIT 2] "feat: schema da base de dados e módulo de conexão SQLite"
+  [COMMIT 3] "feat: sistema de autenticação com bcrypt e sessões Flask"
+  [COMMIT 4] "feat: módulo de consumo da API de notícias com tratamento de erros"
+  [COMMIT 5] "feat: gestão de preferências de categorias e favoritos"
+  [COMMIT 6] "feat: funcionalidade inteligente de resumo automático de notícias"
+  [COMMIT 7] "feat: frontend funcional com páginas HTML e integração com backend"
+  [COMMIT 8] "test: testes de integração concluídos e bugs corrigidos"
+  [COMMIT 9] "docs: readme, relatório técnico e ficheiro de prompts"
+
+================================================================================
+  EXTENSÕES OPCIONAIS (para classificação mais elevada)
+================================================================================
+
+  Após a entrega base funcionar, considerar implementar por ordem de impacto:
+
+  1. Modo escuro/claro     → CSS simples com variáveis e toggle JS
+  2. Barra de pesquisa     → parâmetro adicional na rota /api/news
+  3. Exportação de favoritos para PDF → biblioteca reportlab em Python
+  4. Comparação de fontes  → buscar mesmo tópico em múltiplas fontes via API
+
+================================================================================
+  FICHEIRO DE PROMPTS — PROMPTS_UTILIZADOS.TXT
+================================================================================
+
+  INSTRUÇÃO: Criar e manter actualizado o ficheiro prompts_utilizados.txt
+  na raiz do projecto com o seguinte formato:
+
+  ---
+  PROMPTS UTILIZADOS — AGREGADOR DE NOTÍCIAS INTELIGENTE
+  Grupo: [NOME DO GRUPO]
+  Data de início: [DATA]
+  ---
+
+  [CONVERSA INICIAL — CLAUDE.AI]
+
+  Prompt 1 (Explicação do projecto):
+  "Primeiro me explique o projecto de maneira simples e fácil de entender."
+  Resultado: Explicação simplificada do projecto em blocos com tabela de
+  responsabilidades e lista de tecnologias.
+
+  Prompt 2 (Plano de desenvolvimento):
+  "Developer: Crie um plano estruturado, detalhado e dividido em partes para
+   orientar o desenvolvimento. Não codifique; entregue apenas o plano..."
+  Resultado: Plano completo dividido em 7 fases com blocos, estratégias,
+  testes e pontos de commit. Ficheiro plano_desenvolvimento_agregador_noticias.txt.
+
+  [FASE 0 — ESTRUTURA BASE]
+  Prompt 3: [a preencher quando enviado ao Google Antigravity]
+
+  [FASE 1 — BASE DE DADOS E AUTENTICAÇÃO]
+  Prompt 4: [a preencher]
+  Prompt 5: [a preencher]
+
+  [FASE 2 — API DE NOTÍCIAS]
+  Prompt 6: [a preencher]
+
+  [FASE 3 — PREFERÊNCIAS E FAVORITOS]
+  Prompt 7: [a preencher]
+  Prompt 8: [a preencher]
+
+  [FASE 4 — FUNCIONALIDADE INTELIGENTE]
+  Prompt 9: [a preencher]
+
+  [FASE 5 — FRONTEND]
+  Prompt 10: [a preencher]
+
+  [FASE 6 — INTEGRAÇÃO E ERROS]
+  Prompt 11: [a preencher]
+
+  [FASE 7 — DOCUMENTAÇÃO]
+  Prompt 12: [a preencher]
+
+================================================================================
+  FIM DO PLANO
+  Versão 1.0 — Gerado com auxílio de Claude (claude.ai)
+================================================================================

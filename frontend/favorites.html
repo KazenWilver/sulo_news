@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Os seus artigos favoritos guardados para ler mais tarde.">
+    <title>Favoritos — Agregador de Notícias</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="favorites">
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="navbar-inner">
+            <a href="/" class="navbar-brand"><span>📰</span> NewsAgg</a>
+            <div class="navbar-links" id="authLinks"></div>
+            <div style="display:flex;align-items:center;gap:0.5rem;">
+                <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" title="Alternar tema">🌙</button>
+                <button class="menu-btn" onclick="toggleMenu()">☰</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container">
+        <div class="page-header">
+            <h1>📌 Artigos Favoritos</h1>
+            <p>Artigos que guardou para ler mais tarde</p>
+        </div>
+
+        <!-- Favorites Grid -->
+        <div class="cards-grid" id="favGrid">
+            <div class="spinner-container">
+                <div class="spinner"></div>
+                <p>A carregar favoritos...</p>
+            </div>
+        </div>
+    </main>
+
+    <script src="app.js"></script>
+    <script>initFavoritesPage();</script>
+</body>
+</html>

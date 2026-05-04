@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Agregador de Notícias Inteligente — Faça login para personalizar o seu feed.">
+    <title>Entrar — Agregador de Notícias</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="login">
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="navbar-inner">
+            <a href="/" class="navbar-brand"><span>📰</span> NewsAgg</a>
+            <div class="navbar-links" id="authLinks"></div>
+            <div style="display:flex;align-items:center;gap:0.5rem;">
+                <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" title="Alternar tema">🌙</button>
+                <button class="menu-btn" onclick="toggleMenu()">☰</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Login Form -->
+    <main class="container">
+        <div class="form-container">
+            <h1>Bem-vindo de volta</h1>
+            <p class="form-subtitle">Entre na sua conta para ver o seu feed personalizado</p>
+
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" placeholder="seu@email.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" placeholder="••••••" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Entrar</button>
+            </form>
+
+            <p class="form-footer">
+                Não tem conta? <a href="/register.html">Criar conta</a>
+            </p>
+        </div>
+    </main>
+
+    <script src="app.js"></script>
+    <script>initLoginPage();</script>
+</body>
+</html>

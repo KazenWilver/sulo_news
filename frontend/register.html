@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Crie a sua conta no Agregador de Notícias Inteligente.">
+    <title>Registar — Agregador de Notícias</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="register">
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="navbar-inner">
+            <a href="/" class="navbar-brand"><span>📰</span> NewsAgg</a>
+            <div class="navbar-links" id="authLinks"></div>
+            <div style="display:flex;align-items:center;gap:0.5rem;">
+                <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" title="Alternar tema">🌙</button>
+                <button class="menu-btn" onclick="toggleMenu()">☰</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Register Form -->
+    <main class="container">
+        <div class="form-container">
+            <h1>Criar Conta</h1>
+            <p class="form-subtitle">Registe-se para personalizar o seu feed de notícias</p>
+
+            <form id="registerForm">
+                <div class="form-group">
+                    <label for="fullName">Nome completo</label>
+                    <input type="text" id="fullName" placeholder="O seu nome completo" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" placeholder="seu@email.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" placeholder="Mínimo 6 caracteres" required minlength="6">
+                </div>
+                <div class="form-group">
+                    <label for="confirmPassword">Confirmar password</label>
+                    <input type="password" id="confirmPassword" placeholder="Repita a password" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-block">Criar conta</button>
+            </form>
+
+            <p class="form-footer">
+                Já tem conta? <a href="/login.html">Entrar</a>
+            </p>
+        </div>
+    </main>
+
+    <script src="app.js"></script>
+    <script>initRegisterPage();</script>
+</body>
+</html>

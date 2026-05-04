@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Configure as suas categorias preferidas para personalizar o feed de notícias.">
+    <title>Definições — Agregador de Notícias</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="settings">
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="navbar-inner">
+            <a href="/" class="navbar-brand"><span>📰</span> NewsAgg</a>
+            <div class="navbar-links" id="authLinks"></div>
+            <div style="display:flex;align-items:center;gap:0.5rem;">
+                <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" title="Alternar tema">🌙</button>
+                <button class="menu-btn" onclick="toggleMenu()">☰</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container">
+        <div class="page-header">
+            <h1>⚙️ Definições</h1>
+            <p>Seleccione as categorias que mais lhe interessam. O seu feed será personalizado de acordo.</p>
+        </div>
+
+        <div style="background:var(--bg-surface);padding:1.5rem;border-radius:var(--radius-lg);border:1px solid var(--border);">
+            <h2 style="font-size:1.1rem;margin-bottom:0.5rem;">Categorias Preferidas</h2>
+            <p style="font-size:0.875rem;color:var(--text-secondary);margin-bottom:1rem;">As notícias destas categorias aparecerão primeiro no seu feed.</p>
+
+            <div class="settings-grid" id="settingsGrid">
+                <div class="spinner-container"><div class="spinner"></div></div>
+            </div>
+
+            <div style="margin-top:1.5rem;display:flex;gap:0.75rem;">
+                <button class="btn btn-primary" onclick="saveSettings()">Guardar Preferências</button>
+                <a href="/index.html" class="btn btn-outline">Voltar ao Feed</a>
+            </div>
+        </div>
+    </main>
+
+    <script src="app.js"></script>
+    <script>initSettingsPage();</script>
+</body>
+</html>

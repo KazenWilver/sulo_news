@@ -1,0 +1,219 @@
+Instituto Superior Politécnico de Tecnologias e Ciências (ISPTEC)
+Departamento de Engenharia e Tecnologias
+Engenharia de Software II
+Licenciatura em Engenharia Informática
+2025/2026
+Lab #03 – Parte 2
+Judson Paiva
+judson.paiva@isptec.co.ao
+1
+Aplicação Agregadora de Notícias com API e Personalização Inteligente
+Este projeto foi concebido para ser realizado com recurso intensivo a ferramentas de inteligência artificial generativa, como o ChatGPT, o Claude, o Gemini ou o Cursor. Os alunos deverão atuar como arquitetos e curadores do sistema, descrevendo funcionalidades em linguagem natural, solicitando a geração de código às IAs, testando o código produzido, depurando erros com auxílio das mesmas ferramentas e integrando os diferentes componentes. A abordagem é conhecida como vibecoding: o programador foca-se na intenção e no resultado, enquanto a IA trata de grande parte da implementação sintática.
+Contexto e Motivação
+O consumo de notícias tornou-se uma atividade diária para milhões de pessoas, mas a dispersão das fontes e o volume excessivo de informação dificultam o acesso a conteúdos relevantes. Agregadores de notícias como Google News, Feedly e Inoreader resolvem este problema centralizando artigos de múltiplas fontes, organizando-os por categorias e permitindo que cada utilizador personalize a sua experiência.
+Neste projeto, os estudantes irão desenvolver uma aplicação agregadora de notícias inteligente, consumindo uma API pública de notícias e incorporando funcionalidades que acrescentam valor prático ao utilizador, incluindo um componente de personalização baseado em preferências ou em inteligência artificial.
+2
+Objetivo Geral
+Desenvolver, com auxílio de ferramentas de IA generativa, uma aplicação funcional e completa que:
+•
+Consuma notícias em tempo real a partir de uma API pública gratuita de notícias
+•
+Permita a autenticação segura de utilizadores, incluindo registo, login e logout
+•
+Organize as notícias por categorias e apresente-as em formato de cards
+•
+Armazene preferências de leitura e fontes favoritas numa base de dados
+•
+Implemente um sistema de personalização de conteúdo baseado nos interesses do utilizador
+•
+Integre uma funcionalidade inteligente, como resumo automático de notícias ou recomendação de artigos
+Organização do Grupo
+O trabalho será realizado em grupos de cinco estudantes. Cada membro deverá assumir uma responsabilidade clara e documentada, que pode incluir:
+•
+Formulação de prompts para geração do frontend e da interface com cards de notícias
+•
+Formulação de prompts para geração do backend e lógica de negócio
+•
+Formulação de prompts para integração da API de notícias e tratamento de dados
+•
+Formulação de prompts para implementação da base de dados e persistência de preferências
+•
+Testagem, depuração assistida por IA e coordenação do projeto
+3
+Todos os membros devem interagir com as ferramentas de IA e contribuir para o refinamento do código gerado.
+Instruções Passo a Passo para Desenvolvimento com IA
+Os grupos deverão seguir uma abordagem incremental, utilizando a IA para gerar cada componente. Segue-se uma sequência recomendada.
+Passo 1 – Configuração do Ambiente e Escolha da API
+Solicitar à IA que sugira uma estrutura de diretórios para um projeto de agregador de notícias com autenticação e personalização. Pesquisar e selecionar uma API gratuita de notícias. Recomenda-se:
+•
+NewsAPI.org: 100 pedidos por dia, acesso a mais de 150.000 fontes, ideal para protótipo inicial
+•
+GNews API: 100 pedidos por dia, atraso de 12 horas, CORS ativado para localhost
+•
+Currents API: 1000 pedidos por dia, suporte a 20+ idiomas e 18 categorias
+•
+NewsData.io: 17 categorias de notícias, incluindo negócios, tecnologia, saúde e desporto
+Todas as opções mencionadas oferecem planos gratuitos suficientes para o desenvolvimento do projeto.
+Passo 2 – Consumo Básico da API de Notícias
+Pedir à IA que gere um módulo em Python para enviar pedidos à API de notícias, receber os dados em JSON e extrair título, descrição, fonte, data de publicação, URL e imagem. Solicitar também o tratamento de erros como chave inválida, limite de pedidos excedido ou falha na ligação.
+Passo 3 – Desenvolvimento do Sistema de Autenticação
+4
+Solicitar à IA que gere as páginas HTML para registo, login e uma página principal protegida. Pedir a lógica de backend para registo de utilizadores com hash de palavra-passe usando bcrypt, login com verificação de credenciais e logout com destruição de sessão.
+Passo 4 – Exibição de Notícias em Cards
+Pedir à IA que crie um layout responsivo onde cada notícia seja apresentada num card contendo imagem ilustrativa, título, descrição resumida, nome da fonte e data de publicação. Solicitar código CSS para grelha de cards que se adapte a diferentes tamanhos de ecrã.
+Passo 5 – Organização por Categorias
+Solicitar à IA que implemente um sistema de navegação por categorias (ex: tecnologia, desporto, saúde, ciência, negócios, entretenimento). Pedir que as categorias sejam apresentadas como menu ou botões de filtro, e que ao selecionar uma categoria, a aplicação solicite à API apenas notícias dessa categoria.
+Passo 6 – Persistência de Preferências e Favoritos
+Solicitar à IA que crie a estrutura para armazenar, para cada utilizador autenticado, as suas categorias preferidas e as suas fontes ou artigos favoritos. O armazenamento pode ser em ficheiros JSON ou em base de dados SQLite.
+Passo 7 – Sistema de Personalização
+Pedir à IA que implemente uma página ou secção onde o utilizador possa selecionar as suas categorias de interesse. Após definidas, a página inicial deve mostrar primeiro as notícias das categorias preferidas pelo utilizador. Adicionalmente, implementar a funcionalidade de guardar artigos como favoritos para leitura posterior.
+Passo 8 – Funcionalidade Inteligente
+Solicitar à IA que implemente uma funcionalidade inteligente. Os alunos devem escolher uma das seguintes opções:
+5
+•
+Resumo automático de notícias: utilizar IA para gerar um resumo curto de um artigo a partir do seu conteúdo ou título e descrição
+•
+Recomendação de artigos: com base nas categorias preferidas e nos artigos favoritos do utilizador, sugerir artigos semelhantes
+•
+Análise de sentimento: classificar as notícias como positivas, negativas ou neutras com base no título ou descrição
+•
+Classificação automática: se a API não fornecer categoria para um artigo, usar IA para sugerir uma categoria com base no conteúdo
+Esta funcionalidade pode ser implementada através de integração com API da OpenAI ou com modelos locais, procure um jeito de implementarem.
+O que a aplicação deve fazer
+1. Autenticação de Utilizadores
+A aplicação deve permitir:
+•
+Registo de novo utilizador com nome completo, correio eletrónico e palavra-passe
+•
+Login utilizando correio eletrónico e palavra-passe
+•
+Logout, que termina a sessão ativa
+•
+Persistência da sessão durante a navegação
+Funcionalidades disponíveis apenas para utilizadores autenticados:
+•
+Guardar categorias preferidas
+•
+Marcar artigos como favoritos
+•
+Visualizar lista de artigos favoritos
+2. Consulta e Exibição de Notícias
+6
+A aplicação deve permitir ao utilizador:
+•
+Visualizar notícias atuais organizadas em cards
+•
+Filtrar notícias por categoria
+•
+Ver detalhes de cada notícia: título, descrição, fonte, data, imagem e link para o artigo original
+•
+Navegar por páginas ou carregar mais notícias (pagination ou infinite scroll)
+3. Gestão de Preferências e Favoritos
+O sistema deve permitir ao utilizador autenticado:
+•
+Selecionar e guardar as suas categorias de interesse
+•
+Modificar as preferências a qualquer momento
+•
+Adicionar um artigo aos favoritos
+•
+Remover um artigo dos favoritos
+•
+Visualizar uma lista separada com apenas os artigos favoritos
+O armazenamento pode ser em ficheiros JSON ou em base de dados SQLite.
+4. Personalização de Conteúdo
+A aplicação deve:
+•
+Apresentar na página inicial as notícias das categorias preferidas do utilizador com destaque
+•
+Permitir ao utilizador ver também notícias de outras categorias
+•
+Lembrar as preferências entre sessões
+5. Funcionalidade Inteligente
+O sistema deve incluir pelo menos uma funcionalidade inteligente, como:
+7
+•
+Resumo automático de artigos: gerar um resumo de uma linha para cada notícia
+•
+Recomendação personalizada: "Porque gosta de tecnologia, sugerimos estes artigos"
+•
+Destaque automático: identificar e marcar notícias de maior relevância ou tendência
+Como a aplicação deve ser
+•
+A interface deve ser limpa, moderna e intuitiva, seguindo o padrão de cards típico de agregadores de notícias
+•
+O código fonte pode ser gerado por IA, mas os alunos devem compreender a sua estrutura geral
+•
+A aplicação deve tratar todos os erros esperados: API indisponível, limite de pedidos excedido, falhas de rede
+•
+A aplicação deve ser responsiva, funcionando em computadores, tablets e telemóveis
+•
+As palavras-passe não podem ser armazenadas em texto simples
+Tecnologias Gratuitas Sugeridas
+Todas as ferramentas devem ser gratuitas:
+•
+Frontend: HTML, CSS e JavaScript
+•
+Backend: Python com Flask ou FastAPI
+•
+Base de Dados: SQLite ou ficheiros JSON
+•
+API de Notícias: NewsAPI.org, GNews API, Currents API ou NewsData.io
+•
+IA Assistente: ChatGPT, Claude, Gemini ou Cursor
+8
+Descrição da Estrutura de Pastas e Ficheiros
+Pasta frontend: Contém os ficheiros de apresentação. Inclui as páginas HTML para login, registo, dashboard principal e página de favoritos, um ficheiro CSS para estilos e responsividade, e um ficheiro JavaScript para interações dinâmicas com o backend.
+Pasta backend: Contém a lógica da aplicação servidora. Inclui o ficheiro principal com as rotas e inicialização do servidor, e módulos separados para autenticação de utilizadores, consumo da API de notícias, gestão de categorias e preferências, e gestão de favoritos.
+Pasta database: Contém os ficheiros de persistência. Se utilizado SQLite, inclui um ficheiro schema.sql para definição das tabelas de utilizadores, preferências e favoritos. Se utilizado JSON, inclui ficheiros para armazenar utilizadores, as suas categorias preferidas e os seus artigos favoritos.
+Pasta utils: Contém módulos auxiliares. Inclui um ficheiro para a funcionalidade inteligente, com integração de API de IA para resumos ou recomendações, e opcionalmente ficheiros para validação de dados e tratamento padronizado de erros.
+Raiz do projeto: Contém um ficheiro README.md com instruções de instalação, execução e identificação do grupo.
+Fluxo Básico de Utilização
+•
+O utilizador acede à aplicação através do navegador
+•
+Se não tiver conta, regista-se com nome, correio eletrónico e palavra-passe
+•
+Após registo ou login, acede à página principal
+•
+Visualiza as notícias organizadas em cards, com destaque para as suas categorias preferidas
+•
+Pode filtrar notícias por categoria usando o menu disponível
+9
+•
+Ao ver uma notícia interessante, pode guardá-la nos favoritos
+•
+Pode aceder à página de favoritos para ler mais tarde os artigos guardados
+•
+Pode modificar as suas categorias preferidas na página de definições
+•
+Quando termina, pode fazer logout
+Entregáveis
+Cada grupo deve entregar os seguintes elementos:
+•
+Código-fonte completo da aplicação, gerado e refinado com IA
+•
+Relatório técnico contendo: descrição geral do sistema, arquitetura utilizada, identificação da API de notícias escolhida e justificação, estrutura da base de dados, explicação da funcionalidade inteligente implementada, instruções para execução
+•
+Lista completa e detalhada de todos os prompts enviados às ferramentas de IA durante o desenvolvimento, organizados por funcionalidade
+•
+Demonstração funcional da aplicação, preferencialmente gravada em vídeo
+•
+Reflexão crítica sobre as vantagens e limitações do vibecoding neste projeto
+Extensões Opcionais com Valor Diferencial
+Os grupos que desejarem obter uma classificação mais elevada podem pedir à IA para implementar funcionalidades adicionais:
+•
+Barra de pesquisa para procurar notícias por palavra-chave
+•
+Modo escuro/claro
+•
+Partilha de notícias em redes sociais
+•
+Notificações push para notícias de última hora
+10
+•
+Exportação de lista de favoritos para PDF
+•
+Comparação de cobertura do mesmo tópico por diferentes fontes
+Resultado Esperado
+No final do projeto, cada grupo deverá apresentar um sistema funcional, estável e completo, desenvolvido maioritariamente através de interações com ferramentas de IA. O agregador de notícias deverá permitir aos utilizadores aceder a notícias organizadas por categorias, guardar as suas preferências e artigos favoritos, e beneficiar de uma funcionalidade inteligente que melhore a experiência de leitura.

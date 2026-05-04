@@ -1,0 +1,102 @@
+---
+PROMPTS UTILIZADOS — AGREGADOR DE NOTÍCIAS INTELIGENTE
+Grupo: Willfredy Vieira Dias, Manuel Sulo, Adelino Dovala, Eduarda Manuel
+Data de início: 04/05/2026
+Ferramenta: Claude Opus 4.6 via Google Antigravity
+---
+
+================================================================================
+[CONVERSA INICIAL — CLAUDE.AI]
+================================================================================
+
+Prompt 1 (Explicação do projecto):
+"Primeiro me explique o projecto de maneira simples e fácil de entender."
+Resultado: Explicação simplificada do projecto em blocos com tabela de
+responsabilidades e lista de tecnologias.
+
+Prompt 2 (Plano de desenvolvimento):
+"Developer: Crie um plano estruturado, detalhado e dividido em partes para
+ orientar o desenvolvimento. Não codifique; entregue apenas o plano..."
+Resultado: Plano completo dividido em 7 fases com blocos, estratégias,
+testes e pontos de commit. Ficheiro plano_desenvolvimento_agregador_noticias.txt.
+
+================================================================================
+[FASE 0 A FASE 7 — GOOGLE ANTIGRAVITY (Claude Opus 4.6)]
+================================================================================
+
+Prompt 3 (Implementação completa — Fases 0 a 7):
+"Tu podes ler o plano completo do que eu quero aqui neste documento:
+plano_desenvolvimento_agregador_noticias.txt
+
+Também para comparares e veres se tudo o que foi feito está de acordo ao
+projecto e se existe algo para se adicionar, retirar ou melhorar, consulte
+este documento: projecto.txt
+
+Faça a interface do jeito que o projecto pede, Interface 'limpa, moderna e
+intuitiva'. Use o VADER, pois não tenho outra alternativa. Se notares que é
+preciso usar o Gemini API, use também.
+
+Os elementos do grupo são: Willfredy Vieira Dias, Manuel Sulo, Adelino Dovala,
+Eduarda Manuel.
+
+Também será necessário um modo escuro para tornar a aplicação mais moderna."
+
+Resultado: Implementação completa de todo o projecto incluindo:
+
+  [FASE 0 — ESTRUTURA BASE]
+  - Estrutura de pastas completa (frontend/, backend/, database/, utils/)
+  - .gitignore para Python/Flask
+  - requirements.txt com todas as dependências
+  - .env com template de variáveis de ambiente
+  - Ficheiros __init__.py para packages Python
+
+  [FASE 1 — BASE DE DADOS E AUTENTICAÇÃO]
+  - database/schema.sql com tabelas users, preferences, favorites
+  - database/db.py com funções get_db(), init_db(), close_db()
+  - backend/auth.py com registo (bcrypt), login, logout, decorador @login_required
+  - Validação de email e password (mínimo 6 caracteres)
+
+  [FASE 2 — API DE NOTÍCIAS]
+  - backend/news.py com consumo da NewsData.io API
+  - Normalização de artigos para formato interno
+  - Tratamento de erros (chave inválida, rate limit, timeout, sem rede)
+  - Suporte a 17 categorias
+
+  [FASE 3 — PREFERÊNCIAS E FAVORITOS]
+  - backend/categories.py com CRUD de preferências
+  - backend/favorites.py com adicionar, listar e remover favoritos
+  - Personalização do feed baseada em preferências do utilizador
+  - Protecção contra duplicados com UNIQUE constraints
+
+  [FASE 4 — FUNCIONALIDADE INTELIGENTE]
+  - utils/ai_feature.py com análise de sentimento VADER
+  - Classificação: Positiva (🟢), Negativa (🔴), Neutra (🟡)
+  - 100% local, sem API externa, sem custos
+  - Rota POST /api/ai/sentiment
+
+  [FASE 5 — FRONTEND]
+  - 5 páginas HTML: login, register, index, favorites, settings
+  - style.css com design system completo (CSS variables, dark/light mode)
+  - app.js com toda a lógica de comunicação com o backend
+  - Interface moderna com cards, filtros, paginação, toasts
+  - Design responsivo (desktop, tablet, mobile)
+  - Modo escuro/claro com toggle
+
+  [FASE 6 — INTEGRAÇÃO E ERROS]
+  - utils/error_handler.py com handlers globais (400, 403, 404, 405, 409, 500)
+  - backend/app.py como ponto de entrada que integra todos os módulos
+
+  [FASE 7 — DOCUMENTAÇÃO]
+  - README.md com instruções de instalação e execução
+  - prompts_utilizados.txt (este ficheiro)
+
+Observações:
+  - O modo escuro foi implementado desde o início usando CSS variables,
+    por ser mais eficiente do que adicionar depois.
+  - A análise de sentimento funciona em batch para melhor performance.
+  - O frontend usa fetch() com credenciais same-origin para sessões Flask.
+  - Nenhum código foi alterado manualmente após a geração.
+
+================================================================================
+FIM DOS PROMPTS
+================================================================================
