@@ -17,7 +17,13 @@ from flask import Flask, send_from_directory
 from dotenv import load_dotenv
 
 # Carregar variáveis de ambiente do .env
-load_dotenv(os.path.join(BASE_DIR, '.env'))
+env_path = os.path.join(BASE_DIR, '.env')
+load_dotenv(env_path, override=True)
+
+# Debug: confirmar carregamento
+print(f"[ENV] Ficheiro .env: {env_path} (existe: {os.path.exists(env_path)})")
+print(f"[ENV] NEWS_API_KEY: {'***' + os.getenv('NEWS_API_KEY', '')[-6:] if os.getenv('NEWS_API_KEY') else 'NÃO DEFINIDA'}")
+print(f"[ENV] NEWS_API_URL: {os.getenv('NEWS_API_URL', 'NÃO DEFINIDA')}")
 
 from database.db import init_db, close_db
 from backend.auth import auth_bp
