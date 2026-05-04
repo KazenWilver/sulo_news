@@ -143,6 +143,17 @@ Resultado:
   - Commit com a correcção do endpoint da API
   - Actualização do ficheiro de prompts utilizados
 
+Prompt 8 (Push para GitHub e actualização de prompts):
+"Não te esqueças de actualizar sempre o documento dos prompt e fazer commits
+ necessários. Mande para o github:
+ https://github.com/KazenWilver/sulo_news.git"
+
+Resultado:
+  - Commit do fix do load_dotenv com override=True e logs de debug
+  - Actualização do ficheiro de prompts utilizados (Prompt 8)
+  - Repositório remoto adicionado: https://github.com/KazenWilver/sulo_news.git
+  - Branch renomeada para main e push efectuado para o GitHub
+
 ================================================================================
 FIM DOS PROMPTS
 ================================================================================
