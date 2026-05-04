@@ -1,0 +1,1152 @@
+<!-- Screenshot 2026-05-04 215329.png -->
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Features UI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            'custom-bg': '#f8fafc',
+            'custom-card': '#ffffff',
+            'custom-text': '#0f172a',
+            'custom-subtext': '#475569',
+            'custom-border': '#e2e8f0',
+            'custom-purple': '#8b5cf6',
+            'custom-purple-light': '#ede9fe',
+            'custom-blue-light': '#e0f2fe',
+            'custom-blue': '#3b82f6',
+            'custom-pink': '#ec4899',
+          },
+          boxShadow: {
+            'card': '0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03)',
+            'floating': '0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05)',
+            'button': '0 1px 2px 0 rgba(0, 0, 0, 0.05)',
+          }
+        }
+      }
+    }
+  </script>
+<style data-purpose="custom-utilities">
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f8fafc;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .card-container {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      max-width: 1400px;
+      width: 100%;
+      padding: 2rem;
+    }
+
+    .feature-card {
+      background-color: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 1rem;
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      height: 800px; /* Fixed height to match reference */
+    }
+
+    .expand-btn {
+      position: absolute;
+      top: 1.5rem;
+      right: 1.5rem;
+      width: 2.5rem;
+      height: 2.5rem;
+      border-radius: 0.5rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      transition: all 0.2s ease-in-out;
+      z-index: 10;
+    }
+
+    .expand-btn svg {
+      width: 1.25rem;
+      height: 1.25rem;
+    }
+
+    .expand-btn-light {
+      background-color: #ede9fe;
+      color: #8b5cf6;
+    }
+
+    .expand-btn-solid {
+      background-color: #8b5cf6;
+      color: #ffffff;
+    }
+
+    .expand-btn:hover {
+      transform: scale(1.05);
+    }
+
+    /* Abstract Background Patterns */
+    .bg-pattern {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.8;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Chat Bubbles */
+    .chat-bubble {
+      background-color: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 0.75rem;
+      padding: 1rem;
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+      font-size: 0.875rem;
+      color: #0f172a;
+      position: relative;
+      z-index: 10;
+      max-width: 85%;
+      margin-bottom: 1rem;
+    }
+
+    .chat-bubble-right {
+      align-self: flex-end;
+      border-bottom-right-radius: 0;
+    }
+
+    .chat-bubble-left {
+      align-self: flex-start;
+      border-bottom-left-radius: 0;
+    }
+
+    /* Floating Chat Button */
+    .floating-chat-btn {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      width: 3.5rem;
+      height: 3.5rem;
+      background-color: #ffffff;
+      border-radius: 0.75rem;
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+      z-index: 50;
+      border: 1px solid #e2e8f0;
+    }
+
+    .floating-chat-btn svg {
+      width: 1.5rem;
+      height: 1.5rem;
+      color: #8b5cf6;
+    }
+  </style>
+</head>
+<body>
+<!-- BEGIN: Main Layout -->
+<main class="w-full h-full flex justify-center items-center overflow-x-hidden relative">
+<!-- Pattern Background (simulated with an image block from reference) -->
+<div class="absolute inset-0 z-0 opacity-20 pointer-events-none" style="background-image: url('https://lh3.googleusercontent.com/aida/ADBb0uhNcroc2Rkiiem3BG52tMaHtzxrQWzfI071d6fOd_ExsGKck3_i4JNxySiZ9EJs6nY11_H3azwZJplpYCD66SRNNmdaAq2E3fSPnHREgTYJnbzeowWnXVxAepxwwWabyUzEZ22usZqFKuA_geJVa6eICADrzNWswdxWd1FQdmwCBMBsEloqsekkjqVVH5PKhUX8kkH-l-0ikLrmQS3Uev_0KXZrJXqJKeoPvA6R1ACEdg14gLbuo45p6wLS3XeDWkM5U-0kbpDfTA'); background-size: cover; background-position: center; filter: blur(50px);"></div>
+<div class="card-container z-10 relative">
+<!-- BEGIN: Card 1 - Agentic Commerce -->
+<section class="feature-card shadow-card relative">
+<div class="p-8 pb-0 relative z-10">
+<h2 class="text-3xl font-semibold text-custom-text leading-tight w-4/5 mb-4">Monetize through agentic commerce</h2>
+</div>
+<button aria-label="Expand" class="expand-btn expand-btn-light">
+<svg fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</button>
+<div class="relative flex-1 flex flex-col p-6 pt-0 overflow-hidden mt-8 items-center justify-center">
+<!-- Abstract pink circle pattern behind chat -->
+<div class="absolute inset-0 z-0 pointer-events-none flex items-center justify-center opacity-70">
+<svg class="w-full h-full scale-125" viewbox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+<g fill="#ec4899" fill-opacity="0.3">
+<circle cx="200" cy="200" fill="none" r="150" stroke="#ec4899" stroke-dasharray="2,4" stroke-width="0.5"></circle>
+<circle cx="200" cy="200" fill="none" r="100" stroke="#ec4899" stroke-dasharray="1,6" stroke-width="0.5"></circle>
+<!-- Add a bunch of tiny dots simulating the particle effect -->
+<circle cx="50" cy="150" r="1.5"></circle><circle cx="80" cy="250" r="1"></circle><circle cx="350" cy="180" r="2"></circle>
+<circle cx="120" cy="80" r="1.5"></circle><circle cx="280" cy="320" r="1"></circle><circle cx="180" cy="50" r="1"></circle>
+<circle cx="320" cy="100" r="1.5"></circle><circle cx="80" cy="300" r="2"></circle><circle cx="250" cy="350" r="1.5"></circle>
+</g>
+</svg>
+</div>
+<div class="w-full flex flex-col z-10 mt-auto pb-4">
+<!-- Chat Interface -->
+<div class="flex flex-col space-y-4 w-full px-2">
+<div class="chat-bubble chat-bubble-right self-end bg-white border border-gray-100 shadow-sm text-sm">
+                I'm refreshing my wardrobe. Can you recommend some cozy, comfortable basics in size M?
+              </div>
+<div class="chat-bubble chat-bubble-left self-start bg-white border border-gray-100 shadow-sm text-sm w-11/12">
+                Absolutely. Here are a few comfy essentials that pair well and could be a good starting point:
+              </div>
+</div>
+<!-- Product Cards Area -->
+<div class="bg-white rounded-xl border border-gray-200 shadow-lg p-4 mt-4 w-[95%] mx-auto">
+<div class="grid grid-cols-2 gap-4 mb-4">
+<!-- Product 1 -->
+<div class="border border-gray-100 rounded-lg overflow-hidden flex flex-col">
+<div class="bg-gray-100 h-32 flex items-center justify-center p-4">
+<!-- Placeholder for Blue Shirt Image -->
+<div class="w-16 h-20 bg-blue-600 rounded-md shadow-sm transform -rotate-2"></div>
+</div>
+<div class="p-3 text-xs flex flex-col flex-1">
+<span class="font-semibold text-gray-800">Deluxe Shirt</span>
+<span class="text-gray-500 mb-2">Blue - Medium</span>
+<span class="font-bold text-gray-900 mt-auto">$26.00</span>
+<span class="text-gray-400 mt-1">Cartsy</span>
+</div>
+</div>
+<!-- Product 2 -->
+<div class="border border-gray-100 rounded-lg overflow-hidden flex flex-col">
+<div class="bg-gray-100 h-32 flex items-center justify-center p-4">
+<!-- Placeholder for Navy Hoodie Image -->
+<div class="w-20 h-20 bg-slate-800 rounded-md shadow-sm transform rotate-2 rounded-t-xl"></div>
+</div>
+<div class="p-3 text-xs flex flex-col flex-1">
+<span class="font-semibold text-gray-800">Essential Hoodie</span>
+<span class="text-gray-500 mb-2">Navy - Medium</span>
+<span class="font-bold text-gray-900 mt-auto">$48.00</span>
+<span class="text-gray-400 mt-1">Cartsy</span>
+</div>
+</div>
+</div>
+<button class="w-full bg-blue-50 hover:bg-blue-100 text-blue-600 font-medium py-2 rounded-lg text-sm transition-colors shadow-button">
+                Buy now
+              </button>
+</div>
+</div>
+</div>
+</section>
+<!-- END: Card 1 -->
+<!-- BEGIN: Card 2 - Card Issuing -->
+<section class="feature-card shadow-card relative">
+<!-- Soft gradient background -->
+<div class="absolute inset-0 z-0 bg-gradient-to-br from-white via-pink-50 to-purple-50 opacity-60"></div>
+<div class="p-8 pb-0 relative z-10">
+<h2 class="text-3xl font-semibold text-custom-text leading-tight w-4/5 mb-4">Create a card issuing program</h2>
+</div>
+<button aria-label="Expand" class="expand-btn expand-btn-solid">
+<svg fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</button>
+<div class="relative flex-1 flex items-center justify-center p-8 z-10">
+<!-- Physical Card Graphic -->
+<div class="w-full max-w-[280px] aspect-[1/1.58] rounded-2xl p-6 flex flex-col justify-between shadow-2xl relative overflow-hidden transform -rotate-2 hover:rotate-0 transition-transform duration-500 bg-white" style="box-shadow: 0 25px 50px -12px rgba(236, 72, 153, 0.25);">
+<!-- Card Background Gradient -->
+<div class="absolute inset-0 bg-gradient-to-br from-pink-400 via-purple-400 to-orange-300 opacity-90 blur-sm scale-110"></div>
+<!-- Overlay gradient for depth -->
+<div class="absolute inset-0 bg-gradient-to-t from-white/80 to-transparent"></div>
+<div class="relative z-10 flex justify-end items-start w-full">
+<!-- Chip & Contactless icon -->
+<div class="flex items-center space-x-3 mt-4 mr-2">
+<div class="w-10 h-8 rounded bg-gray-200/80 border border-gray-300/50 relative overflow-hidden backdrop-blur-sm">
+<div class="absolute top-1/2 left-0 w-full h-px bg-gray-400/50"></div>
+<div class="absolute left-1/2 top-0 h-full w-px bg-gray-400/50"></div>
+<div class="absolute top-1/4 left-1/4 w-1/2 h-1/2 border border-gray-400/50 rounded-sm"></div>
+</div>
+<svg class="w-6 h-6 opacity-80" fill="none" stroke="white" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<path d="M4 8a10 10 0 0 1 10 10M8 8a6 6 0 0 1 6 6M12 8a2 2 0 0 1 2 2"></path>
+</svg>
+</div>
+</div>
+<div class="relative z-10 mt-auto flex justify-end">
+<!-- VISA Logo Placeholder -->
+<div class="text-[#1434CB] font-bold text-3xl italic tracking-tighter mix-blend-multiply">VISA</div>
+</div>
+</div>
+</div>
+</section>
+<!-- END: Card 2 -->
+<!-- BEGIN: Card 3 - Borderless Money -->
+<section class="feature-card shadow-card relative">
+<!-- Soft gradient background -->
+<div class="absolute inset-0 z-0 bg-gradient-to-br from-white via-blue-50/30 to-purple-50/50 opacity-80"></div>
+<div class="p-8 pb-0 relative z-10">
+<h2 class="text-3xl font-semibold text-custom-text leading-tight w-[90%] mb-4">Access borderless money movement with stablecoins and crypto</h2>
+</div>
+<button aria-label="Expand" class="expand-btn expand-btn-light">
+<svg fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</button>
+<div class="relative flex-1 flex flex-col justify-center items-center overflow-hidden z-10">
+<!-- Globe/Data Visualization Pattern -->
+<div class="absolute inset-0 flex items-center justify-center opacity-80">
+<svg class="w-full h-full transform translate-y-10 scale-110" viewbox="0 0 400 600" xmlns="http://www.w3.org/2000/svg">
+<!-- Arcs -->
+<path d="M 50 300 Q 200 150 350 250" fill="none" stroke="#ec4899" stroke-dasharray="4,4" stroke-width="0.5"></path>
+<path d="M 100 400 Q 250 200 380 350" fill="none" stroke="#8b5cf6" stroke-width="0.3"></path>
+<path d="M 20 200 Q 150 50 300 150" fill="none" stroke="#3b82f6" stroke-dasharray="2,6" stroke-width="0.4"></path>
+<!-- Dot clusters simulating continents -->
+<g fill="#8b5cf6" opacity="0.6">
+<!-- NA -->
+<circle cx="100" cy="200" r="1.5"></circle><circle cx="110" cy="210" r="1"></circle><circle cx="120" cy="190" r="2"></circle>
+<circle cx="90" cy="220" r="1"></circle><circle cx="130" cy="200" r="1.5"></circle><circle cx="115" cy="230" r="1"></circle>
+<circle cx="105" cy="180" r="1.5"></circle>
+<!-- SA -->
+<circle cx="150" cy="350" r="2"></circle><circle cx="160" cy="370" r="1.5"></circle><circle cx="140" cy="380" r="1"></circle>
+<circle cx="170" cy="400" r="2"></circle><circle cx="155" cy="420" r="1"></circle><circle cx="130" cy="360" r="1.5"></circle>
+<!-- EU/Africa -->
+<circle cx="250" cy="200" r="1.5"></circle><circle cx="260" cy="220" r="2"></circle><circle cx="240" cy="230" r="1"></circle>
+<circle cx="270" cy="250" r="1.5"></circle><circle cx="255" cy="280" r="2"></circle><circle cx="230" cy="260" r="1"></circle>
+<circle cx="265" cy="320" r="1.5"></circle><circle cx="245" cy="300" r="1"></circle>
+</g>
+<g fill="#ec4899" opacity="0.5">
+<circle cx="120" cy="250" r="1.5"></circle><circle cx="180" cy="300" r="2"></circle><circle cx="280" cy="210" r="1"></circle>
+</g>
+<g fill="#3b82f6" opacity="0.5">
+<circle cx="140" cy="180" r="1"></circle><circle cx="220" cy="350" r="1.5"></circle><circle cx="320" cy="250" r="2"></circle>
+</g>
+<!-- Highlight Nodes -->
+<circle cx="150" cy="280" fill="none" r="4" stroke="#ec4899" stroke-width="2"></circle>
+<circle cx="150" cy="280" fill="#ec4899" r="2"></circle>
+</svg>
+</div>
+<!-- Transaction Float -->
+<div class="absolute top-1/3 right-1/4 bg-white/90 backdrop-blur-sm border border-gray-200 rounded-full py-1.5 px-3 shadow-md flex items-center space-x-2 z-20">
+<div class="w-5 h-5 bg-purple-100 rounded-full flex items-center justify-center text-purple-600">
+<svg class="w-3 h-3" fill="currentColor" viewbox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm.31-8.86c-1.77-.45-2.34-.94-2.34-1.67 0-.84.79-1.43 2.1-1.43 1.38 0 1.9.66 1.94 1.64h1.71c-.05-1.34-.87-2.57-2.49-2.97V5H10.9v1.69c-1.51.32-2.72 1.3-2.72 2.81 0 1.79 1.49 2.69 3.66 3.21 1.95.46 2.34 1.15 2.34 1.87 0 .53-.39 1.64-2.25 1.64-1.74 0-2.26-.95-2.32-1.81h-1.7c.07 1.39.91 2.65 2.53 3.09V19h2.32v-1.73c1.7-.36 2.85-1.41 2.85-2.97 0-2.19-1.82-2.88-3.3-3.16z"></path></svg>
+</div>
+<span class="text-xs font-bold text-gray-800">$326</span>
+<span class="text-[10px] font-semibold text-gray-400">CASH</span>
+</div>
+</div>
+</section>
+<!-- END: Card 3 -->
+</div>
+<!-- Floating Chat Button -->
+<div aria-label="Open Chat" class="floating-chat-btn">
+<svg fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</div>
+</main>
+<!-- END: Main Layout -->
+</body></html>
+
+<!-- Screenshot 2026-05-04 215443.png -->
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Payment &amp; Billing UI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<style data-purpose="custom-gradients">
+    .bg-gradient-mesh-left {
+      background: radial-gradient(circle at 100% 100%, #ff8a00, transparent 40%),
+                  radial-gradient(circle at 0% 100%, #8b5cf6, transparent 50%),
+                  #fdfbfb;
+    }
+    .bg-gradient-mesh-right {
+       background: radial-gradient(circle at 50% 100%, #a78bfa, transparent 60%),
+                   radial-gradient(circle at 50% 100%, #c4b5fd, transparent 80%),
+                   #fff;
+    }
+  </style>
+<style data-purpose="custom-shadows">
+    .shadow-soft {
+      box-shadow: 0 10px 40px -10px rgba(0,0,0,0.08);
+    }
+  </style>
+</head>
+<body class="bg-gray-50 p-4 md:p-8 min-h-screen flex items-center justify-center font-sans antialiased">
+<!-- BEGIN: MainContainer -->
+<main class="w-full max-w-7xl mx-auto flex flex-col lg:flex-row gap-6">
+<!-- BEGIN: Left Section - Accept Payments -->
+<section class="flex-1 rounded-3xl overflow-hidden bg-white shadow-soft relative flex flex-col" data-purpose="payments-section">
+<!-- Content Header -->
+<div class="p-8 pb-4 relative z-10 flex justify-between items-start">
+<h2 class="text-3xl md:text-4xl font-medium text-gray-900 leading-tight max-w-sm">
+          Accept and optimize payments globally—online and in person
+        </h2>
+<button aria-label="Expand" class="p-2 bg-gray-50 hover:bg-gray-100 rounded-lg transition-colors">
+<svg class="w-5 h-5 text-indigo-500" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</button>
+</div>
+<!-- Graphic Area -->
+<div class="relative flex-1 min-h-[500px] mt-4 overflow-hidden rounded-b-3xl bg-gradient-mesh-left flex items-end justify-center px-4 md:px-12 pt-12">
+<!-- Mobile Device Mockup -->
+<div class="relative z-20 w-[240px] h-[480px] bg-black rounded-[2.5rem] border-[6px] border-gray-900 shadow-2xl flex flex-col overflow-hidden -mb-12 mr-[-40px] transform rotate-[-2deg] transition-transform hover:rotate-0 duration-300">
+<!-- Screen Content -->
+<div class="bg-white flex-1 flex flex-col p-4 rounded-[2rem] m-1 overflow-hidden">
+<div class="flex justify-center pt-6 pb-2">
+<div class="w-12 h-12 bg-gray-100 rounded-full flex items-center justify-center">
+<svg class="w-6 h-6 text-gray-600" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M13 10V3L4 14h7v7l9-11h-7z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</div>
+</div>
+<div class="text-center mt-2">
+<p class="text-sm text-gray-500 mb-1">Showflix に支払う</p>
+<h3 class="text-3xl font-semibold text-gray-900">¥5.000</h3>
+</div>
+<div class="mt-8 flex-1">
+<div class="flex justify-between text-sm py-2 border-b border-gray-100">
+<span class="text-gray-500">Deluxe-Hemd</span>
+<span class="text-gray-900 font-medium">€22.60</span>
+</div>
+<div class="flex justify-between text-sm py-2 border-b border-gray-100">
+<span class="text-gray-500">VAT</span>
+<span class="text-gray-900 font-medium">€4.29</span>
+</div>
+<div class="flex justify-between text-sm py-2 font-medium">
+<span class="text-gray-900">Summe</span>
+<span class="text-gray-900">€26.89</span>
+</div>
+</div>
+<button class="w-full bg-purple-500 hover:bg-purple-600 text-white font-medium py-3 rounded-xl mt-4 transition-colors">
+               Weiter
+             </button>
+</div>
+</div>
+<!-- Checkout Window Mockup -->
+<div class="relative z-10 w-[500px] h-[450px] bg-white rounded-t-xl shadow-2xl flex flex-col overflow-hidden -mb-4 ml-[-20px]">
+<!-- Browser Bar -->
+<div class="h-10 bg-gray-50 border-b border-gray-100 flex items-center px-4 space-x-2">
+<div class="flex space-x-1.5">
+<div class="w-3 h-3 rounded-full bg-gray-300"></div>
+<div class="w-3 h-3 rounded-full bg-gray-300"></div>
+<div class="w-3 h-3 rounded-full bg-gray-300"></div>
+</div>
+<div class="flex-1 mx-4 bg-white rounded-md h-6 border border-gray-200 flex items-center justify-center text-xs text-gray-400">
+<svg class="w-3 h-3 mr-1" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+              showflixapp.com/checkout
+            </div>
+</div>
+<!-- Checkout Content -->
+<div class="flex-1 flex p-6 gap-6 relative">
+<!-- Left Column -->
+<div class="flex-1 space-y-6">
+<h3 class="text-orange-500 font-bold text-xl tracking-wide">CARTSY</h3>
+<div>
+<label class="block text-xs font-medium text-gray-700 mb-1">E-Mail</label>
+<input class="w-full text-sm border-gray-200 rounded-lg focus:ring-purple-500 focus:border-purple-500" readonly="" type="email" value="damian.michelfelder@example.com"/>
+</div>
+<div class="flex gap-2">
+<button class="flex-1 bg-green-500 hover:bg-green-600 text-white py-2 rounded-lg font-medium text-sm flex items-center justify-center gap-1 transition-colors">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+                    Link
+                  </button>
+<button class="flex-1 bg-black hover:bg-gray-800 text-white py-2 rounded-lg font-medium text-sm flex items-center justify-center gap-1 transition-colors">
+<svg class="w-4 h-4" fill="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M16.365 1.43c0 1.14-.493 2.27-1.177 3.08-.744.89-1.804 1.41-2.906 1.41-.012-1.13.486-2.27 1.155-3.09.76-.902 1.846-1.42 2.928-1.4zM16.51 6.13c-1.393-.01-2.613.88-3.328.88-.73 0-1.74-.84-2.88-.82-1.49.02-2.88.88-3.64 2.21-1.56 2.7-.4 6.7 1.11 8.87.73 1.05 1.6 2.22 2.72 2.18 1.09-.04 1.51-.71 2.82-.71 1.3 0 1.68.7 2.84.71 1.16.02 1.93-1.05 2.65-2.09.83-1.21 1.16-2.38 1.18-2.44-.03-.01-2.28-.88-2.3-3.52-.02-2.2 1.8-3.26 1.88-3.31-1.03-1.5-2.63-1.7-3.22-1.73z"></path></svg>
+                    Pay
+                  </button>
+</div>
+<div class="relative flex items-center">
+<div class="flex-grow border-t border-gray-200"></div>
+<span class="flex-shrink-0 mx-4 text-gray-400 text-xs uppercase bg-white px-2">oder</span>
+<div class="flex-grow border-t border-gray-200"></div>
+</div>
+<div>
+<label class="block text-xs font-medium text-gray-700 mb-2">Zahlungsmethode</label>
+<div class="border border-purple-200 rounded-lg overflow-hidden">
+<label class="flex items-center p-3 border-b border-gray-100 cursor-pointer bg-purple-50">
+<input checked="" class="text-purple-600 focus:ring-purple-500 h-4 w-4" name="payment" type="radio"/>
+<span class="ml-2 text-sm font-medium text-gray-900 flex items-center gap-2">
+<svg class="w-5 h-5 text-gray-600" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+                        Karte
+                      </span>
+</label>
+<label class="flex items-start p-3 border-b border-gray-100 cursor-pointer hover:bg-gray-50">
+<input class="text-purple-600 focus:ring-purple-500 h-4 w-4 mt-0.5" name="payment" type="radio"/>
+<div class="ml-2">
+<span class="text-sm font-medium text-gray-900 flex items-center gap-1">
+<span class="bg-pink-100 text-pink-600 font-bold text-xs px-1 rounded">K</span>
+                          Klarna
+                        </span>
+<p class="text-xs text-gray-500 mt-1">Zahlen Sie jetzt oder in 4 zinsfreien Raten zu je €50.28.</p>
+</div>
+</label>
+<label class="flex items-center p-3 cursor-pointer hover:bg-gray-50">
+<input class="text-purple-600 focus:ring-purple-500 h-4 w-4" name="payment" type="radio"/>
+<span class="ml-2 text-sm font-medium text-gray-900 flex items-center gap-2">
+<svg class="w-4 h-4 text-gray-500" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+                        Rechnung
+                      </span>
+</label>
+</div>
+<button class="w-full bg-purple-400 hover:bg-purple-500 text-white font-medium py-3 rounded-lg mt-4 transition-colors">
+                    Weiter
+                  </button>
+</div>
+</div>
+<!-- Right Column (Order Summary partially visible) -->
+<div class="w-48 border-l border-gray-100 pl-6 pt-2">
+<h4 class="text-sm font-medium text-gray-900 mb-4">Zusammenfassung der Bestellung</h4>
+<div class="flex items-start gap-3 mb-6">
+<div class="w-12 h-12 bg-gray-100 rounded-md overflow-hidden">
+<img alt="Hoodie" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAtCvD_W-GV2S4OarHNNTPhl6DIWdEe6q6lFOam9tZXv9GZokQyyX1bTOblmuN1y5_h9x77E-KfP7rpLqjqew0Q_A_-BPFobVmhbujmbP4tXbpChXcO7HzclpxIyDR9fDJ2TSQUgNYIQBRG7pf1IdrASzTFkuN3oqfFwYvAms4fJNrYmUnzdjdOiREBeFXV7NmGX0jN6gxXf7eC8kQHyfcOGSwMTYaP4tgBDV6vE3Pb-SomyW7q6g1_7Zbos7lxBEcE5_KhPKfdzEtK"/>
+</div>
+<div>
+<p class="text-xs font-medium text-gray-900 leading-tight">Unverzichtbarer Hoodie</p>
+<p class="text-[10px] text-gray-500">Marineblau<br/>Mittel</p>
+<p class="text-xs font-medium mt-1">€41.70</p>
+</div>
+</div>
+<div class="space-y-2 text-xs">
+<div class="flex justify-between text-gray-500">
+<span>Zwischensumme</span>
+<span class="text-gray-900 font-medium">€41.70</span>
+</div>
+<div class="flex justify-between text-gray-500">
+<span>VAT</span>
+<span class="text-gray-900 font-medium">€7.92</span>
+</div>
+<div class="flex justify-between text-gray-500 border-b border-gray-100 pb-2">
+<span>Versand</span>
+<span class="text-gray-900 font-medium">Frei</span>
+</div>
+<div class="flex justify-between font-medium pt-1">
+<span>Summe</span>
+<span>€49.62</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- END: Left Section -->
+<!-- BEGIN: Right Section - Billing Model -->
+<section class="w-full lg:w-[400px] xl:w-[450px] rounded-3xl bg-white shadow-soft relative flex flex-col overflow-hidden" data-purpose="billing-section">
+<!-- Gradient Background Overlay -->
+<div class="absolute inset-0 bg-gradient-mesh-right opacity-60 z-0"></div>
+<!-- Content Header -->
+<div class="p-8 pb-4 relative z-10 flex justify-between items-start">
+<h2 class="text-3xl font-medium text-gray-900 leading-tight">
+          Enable any billing model
+        </h2>
+<div class="w-10 h-10 bg-indigo-600 rounded-lg shadow-md flex items-center justify-center flex-shrink-0">
+<svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M13 10V3L4 14h7v7l9-11h-7z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</div>
+</div>
+<!-- Dashboard Cards -->
+<div class="relative z-10 flex-1 p-6 md:p-8 flex flex-col gap-6 pt-12">
+<!-- Plan Details Card -->
+<div class="bg-white/80 backdrop-blur-md border border-white/40 rounded-2xl p-6 shadow-xl relative overflow-hidden group hover:-translate-y-1 transition-transform duration-300">
+<div class="flex items-center gap-4 mb-6">
+<div class="w-12 h-12 bg-indigo-50 rounded-xl flex items-center justify-center border border-indigo-100">
+<svg class="w-6 h-6 text-indigo-600" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 002-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</div>
+<div>
+<h3 class="text-lg font-semibold text-gray-900">Pro Plan</h3>
+<p class="text-sm text-gray-500">Billed monthly</p>
+</div>
+</div>
+<div class="mb-6">
+<p class="text-sm font-medium text-gray-900 mb-1">Tokens</p>
+<p class="text-xs text-gray-500">$0.01 per 1,000 units</p>
+</div>
+<div>
+<div class="flex justify-between items-center mb-2">
+<span class="text-sm font-medium text-gray-700 flex items-center gap-1.5">
+<svg class="w-4 h-4" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+                 Usage meter
+               </span>
+</div>
+<!-- Gradient Progress Bar -->
+<div class="w-full bg-gray-100 rounded-full h-2.5 overflow-hidden">
+<div class="bg-gradient-to-r from-indigo-500 via-purple-500 to-orange-400 h-2.5 rounded-full" style="width: 75%"></div>
+</div>
+</div>
+</div>
+<!-- Token Usage Chart Card -->
+<div class="bg-white/90 backdrop-blur-md border border-white/50 rounded-2xl p-6 shadow-xl">
+<div class="mb-6">
+<p class="text-sm text-gray-500 mb-1">Tokens used in the last 30 days</p>
+<h3 class="text-2xl font-bold text-gray-900">1,976,652,378</h3>
+</div>
+<!-- Simulated Bar Chart -->
+<div class="h-32 flex items-end justify-between gap-1 mt-4">
+<!-- Generating arbitrary bars to match visual -->
+<div class="w-full bg-indigo-400/80 rounded-t-sm h-[10%]"></div>
+<div class="w-full bg-indigo-400/80 rounded-t-sm h-[25%]"></div>
+<div class="w-full bg-indigo-400/80 rounded-t-sm h-[15%]"></div>
+<div class="w-full bg-indigo-400/80 rounded-t-sm h-[35%]"></div>
+<div class="w-full bg-indigo-400/80 rounded-t-sm h-[20%]"></div>
+<div class="w-full bg-indigo-400/80 rounded-t-sm h-[40%]"></div>
+<div class="w-full bg-indigo-400/80 rounded-t-sm h-[60%]"></div>
+<div class="w-full bg-indigo-400/80 rounded-t-sm h-[10%]"></div>
+<div class="w-full bg-indigo-400/80 rounded-t-sm h-[25%]"></div>
+<div class="w-full bg-indigo-400/80 rounded-t-sm h-[15%]"></div>
+<div class="w-full bg-indigo-400/80 rounded-t-sm h-[30%]"></div>
+<div class="w-full bg-indigo-400/80 rounded-t-sm h-[50%]"></div>
+<div class="w-full bg-indigo-400/80 rounded-t-sm h-[65%]"></div>
+<div class="w-full bg-indigo-500 rounded-t-sm h-[100%]"></div>
+<div class="w-full bg-indigo-400/80 rounded-t-sm h-[80%]"></div>
+<div class="w-full bg-indigo-400/80 rounded-t-sm h-[35%]"></div>
+<div class="w-full bg-indigo-400/80 rounded-t-sm h-[25%]"></div>
+<div class="w-full bg-indigo-400/80 rounded-t-sm h-[45%]"></div>
+<div class="w-full bg-indigo-400/80 rounded-t-sm h-[70%]"></div>
+<div class="w-full bg-indigo-400/80 rounded-t-sm h-[85%]"></div>
+<div class="w-full bg-indigo-400/80 rounded-t-sm h-[55%]"></div>
+<div class="w-full bg-indigo-400/80 rounded-t-sm h-[40%]"></div>
+<div class="w-full bg-indigo-400/80 rounded-t-sm h-[60%]"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- END: Right Section -->
+</main>
+<!-- END: MainContainer -->
+<!-- Floating Chat Button (Bottom Right) -->
+<button aria-label="Open chat" class="fixed bottom-6 right-6 w-14 h-14 bg-white rounded-full shadow-lg flex items-center justify-center hover:shadow-xl transition-shadow border border-gray-100">
+<svg class="w-6 h-6 text-indigo-600" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</button>
+</body></html>
+
+<!-- Screenshot 2026-05-04 215338.png -->
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Stripe Get Started &amp; Footer</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<style data-purpose="custom-fonts">
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+  </style>
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'stripe-purple': '#635BFF',
+            'stripe-purple-hover': '#5851DF',
+            'stripe-dark': '#0A2540',
+            'stripe-gray': '#425466',
+            'stripe-bg': '#F6F9FC',
+            'stripe-border': '#E6E8EB'
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-stripe-bg antialiased text-stripe-gray">
+<!-- BEGIN: MainContentWrapper -->
+<main class="w-full max-w-[1080px] mx-auto px-4 sm:px-6 lg:px-8 py-20">
+<!-- BEGIN: CallToActionSection -->
+<section class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-24 mb-24" data-purpose="cta-section">
+<!-- Left side: Main CTA -->
+<div class="flex flex-col justify-center">
+<h2 class="text-3xl sm:text-4xl font-semibold text-stripe-dark mb-4 tracking-tight">Ready to get started?</h2>
+<p class="text-lg text-stripe-gray mb-8 max-w-md leading-relaxed">
+          Create an account instantly, or contact us to design a custom package for your business.
+        </p>
+<div class="flex flex-col sm:flex-row gap-4">
+<a class="inline-flex items-center justify-center px-5 py-2.5 text-sm font-semibold text-white bg-stripe-purple rounded-full hover:bg-stripe-purple-hover transition-colors duration-200" href="#">
+            Start now
+            <svg class="w-4 h-4 ml-1.5" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M9 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</a>
+<a class="inline-flex items-center justify-center px-5 py-2.5 text-sm font-semibold text-stripe-purple bg-white border border-stripe-purple rounded-full hover:bg-gray-50 transition-colors duration-200" href="#">
+            Contact sales
+          </a>
+</div>
+</div>
+<!-- Right side: Additional info blocks -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-8 lg:gap-12">
+<!-- Info block 1 -->
+<div class="flex flex-col">
+<div class="w-10 h-10 bg-white border border-stripe-border rounded-lg flex items-center justify-center mb-4 text-stripe-purple">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path></svg>
+</div>
+<h3 class="text-base font-semibold text-stripe-dark mb-2">See what you'll pay</h3>
+<p class="text-sm text-stripe-gray mb-4 leading-relaxed">Integrated per-transaction pricing with no hidden fees.</p>
+<a class="text-sm font-semibold text-stripe-purple hover:text-stripe-dark transition-colors duration-200 inline-flex items-center" href="#">
+            Pricing details
+            <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M9 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</a>
+</div>
+<!-- Info block 2 -->
+<div class="flex flex-col">
+<div class="w-10 h-10 bg-white border border-stripe-border rounded-lg flex items-center justify-center mb-4 text-stripe-purple">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"></path></svg>
+</div>
+<h3 class="text-base font-semibold text-stripe-dark mb-2">Start building</h3>
+<p class="text-sm text-stripe-gray mb-4 leading-relaxed">Get up and running with Stripe in as little as 10 minutes.</p>
+<a class="text-sm font-semibold text-stripe-purple hover:text-stripe-dark transition-colors duration-200 inline-flex items-center" href="#">
+            Integration options
+            <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M9 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</a>
+</div>
+</div>
+</section>
+<!-- END: CallToActionSection -->
+<!-- Divider -->
+<hr class="border-t border-stripe-border mb-16"/>
+<!-- BEGIN: FooterLinksSection -->
+<footer class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-x-8 gap-y-12" data-purpose="footer-links">
+<!-- Column 1 -->
+<div>
+<h4 class="text-sm font-semibold text-stripe-dark mb-4">Products and pricing</h4>
+<ul class="space-y-3 text-sm text-stripe-gray">
+<li><a class="hover:text-stripe-dark transition-colors duration-200" href="#">Pricing</a></li>
+<li><a class="hover:text-stripe-dark transition-colors duration-200" href="#">Atlas</a></li>
+<li><a class="hover:text-stripe-dark transition-colors duration-200" href="#">Authorization Boost</a></li>
+<li><a class="hover:text-stripe-dark transition-colors duration-200" href="#">Billing</a></li>
+<li><a class="hover:text-stripe-dark transition-colors duration-200" href="#">Capital</a></li>
+<li><a class="hover:text-stripe-dark transition-colors duration-200" href="#">Capital for platforms</a></li>
+<li><a class="hover:text-stripe-dark transition-colors duration-200" href="#">Checkout</a></li>
+<li><a class="hover:text-stripe-dark transition-colors duration-200" href="#">Climate</a></li>
+<li><a class="hover:text-stripe-dark transition-colors duration-200" href="#">Connect</a></li>
+</ul>
+</div>
+<!-- Column 2 -->
+<div>
+<h4 class="text-sm font-semibold text-stripe-dark mb-4">Solutions</h4>
+<ul class="space-y-3 text-sm text-stripe-gray mb-8">
+<li><a class="hover:text-stripe-dark transition-colors duration-200" href="#">Enterprises</a></li>
+<li><a class="hover:text-stripe-dark transition-colors duration-200" href="#">Startups</a></li>
+<li><a class="hover:text-stripe-dark transition-colors duration-200" href="#">Agentic commerce</a></li>
+<li><a class="hover:text-stripe-dark transition-colors duration-200" href="#">Crypto</a></li>
+<li><a class="hover:text-stripe-dark transition-colors duration-200" href="#">Ecommerce</a></li>
+<li><a class="hover:text-stripe-dark transition-colors duration-200" href="#">Embedded finance</a></li>
+<li><a class="hover:text-stripe-dark transition-colors duration-200" href="#">Finance automation</a></li>
+<li><a class="hover:text-stripe-dark transition-colors duration-200" href="#">Global businesses</a></li>
+<li><a class="hover:text-stripe-dark transition-colors duration-200" href="#">In-app payments</a></li>
+</ul>
+</div>
+<!-- Column 3 -->
+<div>
+<h4 class="text-sm font-semibold text-stripe-dark mb-4">Integrations and custom solutions</h4>
+<ul class="space-y-3 text-sm text-stripe-gray mb-12">
+<li><a class="hover:text-stripe-dark transition-colors duration-200" href="#">Stripe App Marketplace</a></li>
+<li><a class="hover:text-stripe-dark transition-colors duration-200" href="#">Stripe Partner ecosystem</a></li>
+<li><a class="hover:text-stripe-dark transition-colors duration-200" href="#">Professional services</a></li>
+</ul>
+<h4 class="text-sm font-semibold text-stripe-dark mb-4">Resources</h4>
+<ul class="space-y-3 text-sm text-stripe-gray">
+<li><a class="hover:text-stripe-dark transition-colors duration-200" href="#">Product roadmap</a></li>
+<li><a class="hover:text-stripe-dark transition-colors duration-200" href="#">Guides</a></li>
+</ul>
+</div>
+<!-- Column 4 -->
+<div>
+<h4 class="text-sm font-semibold text-stripe-dark mb-4">Company</h4>
+<ul class="space-y-3 text-sm text-stripe-gray mb-12">
+<li><a class="hover:text-stripe-dark transition-colors duration-200" href="#">Jobs</a></li>
+<li><a class="hover:text-stripe-dark transition-colors duration-200" href="#">Newsroom</a></li>
+<li><a class="hover:text-stripe-dark transition-colors duration-200" href="#">Stripe Press</a></li>
+<li><a class="hover:text-stripe-dark transition-colors duration-200" href="#">Contact sales</a></li>
+</ul>
+<h4 class="text-sm font-semibold text-stripe-dark mb-4">Support</h4>
+<ul class="space-y-3 text-sm text-stripe-gray">
+<li><a class="hover:text-stripe-dark transition-colors duration-200" href="#">Get support</a></li>
+</ul>
+</div>
+</footer>
+<!-- END: FooterLinksSection -->
+</main>
+<!-- END: MainContentWrapper -->
+<!-- Floating Chat Button (Placeholder styling based on screenshot) -->
+<div class="fixed bottom-6 right-6 z-50">
+<button aria-label="Open chat" class="w-14 h-14 bg-white rounded-xl shadow-lg flex items-center justify-center text-stripe-purple hover:-translate-y-1 transition-transform duration-200 border border-gray-100">
+<svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</button>
+</div>
+</body></html>
+
+<!-- Screenshot 2026-05-04 215315.png -->
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Stripe Sessions Hero</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<style data-purpose="custom-fonts">
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f6f9fc;
+    }
+  </style>
+<style data-purpose="hero-styles">.hero-container {
+    background-image: url(https://lh3.googleusercontent.com/aida/ADBb0ugIXT32JDm_jw-_TAF13Rk6IoCxyEMTGovNW8NbtWU579Mq9mlqn33jm7IlTwE6UQw8bi5SzUVnzz6JYtWQBBsNih1nAWTDLb3JbMsEBAg-wwiGdypoIoL5D5g8HnO9WexH86urP4y6bjI5PIAcVJsSojcK0bGjKJzzL3_5R-6lnRBFnFgBFEuYGpR4489AvfRgZeFRbMlqSkL3T72glwhQcSnW3DwYqz8HzMUS42C1-qOCquJf4KLB2vBv1FnbvuKWV05m6urHynw);
+    background-size: cover;
+    background-position: center;
+    border-radius: 1rem;
+    overflow: hidden
+    }
+.card-overlap {
+    margin-left: -2rem;
+    transition: transform 0.3s ease
+    }
+.card-overlap:first-child {
+    margin-left: 0
+    }
+.card-overlap:hover {
+    transform: translatey(-5px);
+    z-index: 10
+    }
+/* Simulate the 3d perspective slightly */
+.cards-wrapper {
+    perspective: 1000px
+    }
+.card {
+    box-shadow: -10px 0 20px rgba(0, 0, 0, 0.1);
+    transform: rotatey(-15deg);
+    transform-style: preserve-3d
+    }
+/* Straighten the first card for emphasis */
+.card.main-card {
+    transform: none;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    z-index: 20
+    }
+.card-image-clip {
+    clip-path: polygon(0 20%, 100% 0, 100% 100%, 0 80%);
+    background-color: #e5e7eb;
+    /* placeholder bg */
+    }
+/* Specific clip path for the first card to match the image better */
+.main-card .card-image-clip {
+    clip-path: polygon(0 15%, 100% 0, 100% 100%, 0 85%)
+    }</style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-8">
+<!-- BEGIN: Hero Section -->
+<main class="w-full max-w-7xl mx-auto">
+<!-- Hero Banner Container -->
+<section aria-label="The internet economy conference" class="hero-container relative w-full aspect-[2.2/1] rounded-2xl shadow-xl flex items-center p-12 overflow-hidden">
+<!-- Background Overlay (Simulating the gradient waves if image wasn't provided, but we use the image directly. Keeping for semantic structure if needed later) -->
+<div class="absolute inset-0 bg-gradient-to-r from-purple-600/20 to-orange-500/20 mix-blend-overlay pointer-events-none"></div>
+<div class="relative z-10 flex w-full justify-between items-center h-full">
+<!-- BEGIN: Left Content -->
+<div class="flex flex-col h-full justify-between max-w-xl text-white">
+<div class="space-y-6 pt-4">
+<h1 class="text-5xl md:text-6xl font-semibold leading-tight tracking-tight">
+              The internet economy<br/>conference
+            </h1>
+<a class="inline-flex items-center gap-2 bg-white text-indigo-600 font-medium px-6 py-3 rounded-full hover:bg-gray-50 transition-colors shadow-sm w-fit group" href="#">
+              Watch keynote
+              <svg class="w-4 h-4 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M9 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</a>
+</div>
+<!-- Logo Placeholder -->
+<div class="pb-4 flex items-center gap-2">
+<span class="font-bold text-2xl tracking-tighter">stripe</span>
+<span class="text-xl font-light opacity-90">sessions</span>
+</div>
+</div>
+<!-- END: Left Content -->
+<!-- BEGIN: Right Content (Speaker Cards) -->
+<div class="cards-wrapper flex h-[85%] items-end pb-8 mr-12 relative z-20">
+<!-- Card 1: Patrick Collison -->
+<article class="card main-card bg-[#fcfcfc] w-[280px] h-[400px] rounded-lg p-6 flex flex-col justify-between shrink-0 relative transition-transform hover:-translate-y-2 cursor-pointer">
+<header>
+<h2 class="text-2xl font-semibold leading-tight text-[#f472b6]">Patrick<br/>Collison</h2>
+</header>
+<div class="card-image-clip w-[110%] h-[200px] absolute top-[25%] -left-[5%] overflow-hidden bg-gray-200">
+<!-- Placeholder for Patrick's face -->
+<img alt="Patrick Collison" class="w-full h-full object-cover mix-blend-multiply opacity-80" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCp4kY8NB0KVQDeDWITmB5Gi9VoU2FPs3PITxqP8JHbYQKwZbFCo4co0NUTIvZbVGkefukqdMbFevi4uosnaZRrH9NF_JjmBRLqt89OAGjYRno0QE7rBBcCSumUe5_GJmOOeYvb9LZHkfe3dgV1PIaMoh21mykMTLbr9IuzpUJY_1Z1cvtHmIlLVryvtKp1TGDI9NkCCNblaU8ovQyui22WGMIsDsdkQCxC0jwIeSpcDOYrGdP_uimnyR7-qgHTyU3wyI5YbQuLvrNt"/>
+</div>
+<footer class="text-sm mt-auto z-10 relative bg-[#fcfcfc] pt-2">
+<p class="font-semibold text-gray-900">Stripe</p>
+<p class="text-gray-600">Cofounder and CEO</p>
+</footer>
+</article>
+<!-- Card 2: Greg Brockman -->
+<article class="card card-overlap bg-[#f4f4f5] w-[260px] h-[360px] rounded-lg p-6 flex flex-col justify-between shrink-0 relative cursor-pointer group hover:!rotate-y-0 hover:z-30">
+<header>
+<h2 class="text-xl font-semibold leading-tight text-[#e879f9]">Greg<br/>Brockman</h2>
+</header>
+<div class="card-image-clip w-[110%] h-[180px] absolute top-[25%] -left-[5%] overflow-hidden bg-gray-300">
+<img alt="Greg Brockman" class="w-full h-full object-cover mix-blend-multiply opacity-70" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC0izCndATEt6m8UCrVxmTBuaY4MfbpKo-SrLD6w2yudFmrJO6RLjcvY-qY72NFm1nYwzM4dc14Lex09-aLsiIc2VG51m63bWzfshFqrKZas_m0oFhFwXREJyK6MZjRhUqX1dQDLzHmOK3fMHquSJ7vs9xg_HBezesTXo7J2vZ-YO4LrtbJcfiPqpqAC62NbGKer4ES07HUOwrzcU3sBgEJiPO3UjO1kNcBcsDt6-4-xic1-usJVvSkYMBaB9r2puocHy2oIIPLqdri"/>
+</div>
+<footer class="text-sm mt-auto z-10 relative pt-2">
+<p class="font-semibold text-gray-900">OpenAI</p>
+<p class="text-gray-600 text-xs">Cofounder and President</p>
+</footer>
+</article>
+<!-- Card 3: Placeholder Person 1 -->
+<article class="card card-overlap bg-[#e4e4e7] w-[240px] h-[320px] rounded-lg p-5 flex flex-col justify-between shrink-0 relative cursor-pointer opacity-90 group hover:!rotate-y-0 hover:z-30 hover:opacity-100">
+<header>
+<h2 class="text-lg font-semibold leading-tight text-transparent opacity-0">Name<br/>Surname</h2>
+</header>
+<div class="card-image-clip w-[110%] h-[160px] absolute top-[25%] -left-[5%] overflow-hidden bg-gray-400">
+<img alt="Speaker" class="w-full h-full object-cover mix-blend-multiply opacity-60" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC5MUahyQu4OGos0MCHGUhJVPkZenR7J2KRss6Ykee1NKdta-CCGTsbw1skM-H4ysMmHKYflFe_Rd_xUEMBkTAOIpjxYvxt5P4-db4va-3ScF1texK-KN40YrxCymD0ekaBKb4qW2UivPXL1pn0VJB7__bYG6WTimpxvBZgQi1wTYbBTXdAJ_6AqXN6p7jnCMjTXRYXd6Z541z6h8MAF98YWqMVl_3g2YWmlVdf70_vj60H6LdW51Gd6Erv0USHjffEei3VTtkqModW"/>
+</div>
+<footer class="text-xs mt-auto z-10 relative pt-2 opacity-80">
+<p class="font-semibold text-gray-900 line-clamp-1">Management,</p>
+<p class="text-gray-600 line-clamp-1">Payments</p>
+</footer>
+</article>
+<!-- Card 4: Placeholder Person 2 (Barely visible) -->
+<article class="card card-overlap bg-[#d4d4d8] w-[220px] h-[280px] rounded-lg p-4 flex flex-col justify-between shrink-0 relative cursor-pointer opacity-70">
+<div class="card-image-clip w-[110%] h-[140px] absolute top-[25%] -left-[5%] overflow-hidden bg-gray-500">
+<img alt="Speaker" class="w-full h-full object-cover mix-blend-multiply opacity-50" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCu4Qc_myeCzVVt5LJS00-5Cl1g78prBREi4wCTNu6GGwB2CrjdKaJvCqXavamvONPx1sIeHtznvuDPb6Oqrh8xI1Xomgi3o-WHLwpAzy0iW68tqzNiDsjzeoHP-JGehLwpYfYL4NKVnsxekXrBv5rku_9qaVELk6QFCpF67Jqq7ji-almN9hVM6EUPijNyt_4p-inWdoGjXzUPhe1dLPAzxgL-zp2kZs7bytJctETq2uTaNFDxju8F0AcXP7Vv46Jj8fX4y8MT6Nwe"/>
+</div>
+</article>
+</div>
+<!-- END: Right Content -->
+</div>
+</section>
+</main>
+<!-- END: Hero Section -->
+</body></html>
+
+<!-- Screenshot 2026-05-04 215348.png -->
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Embedded Payments Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<style data-purpose="custom-fonts">
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f7f9fc;
+    }
+  </style>
+<style data-purpose="dashboard-styles">
+    .mock-browser {
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.1);
+      border: 1px solid #e5e7eb;
+    }
+    .receipt-card {
+      box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.15);
+    }
+    .bg-gradient-custom {
+      background: linear-gradient(135deg, #fce4ec 0%, #ffffff 50%, #f3e8ff 100%);
+    }
+    .bg-gradient-stripe {
+      background-image: repeating-linear-gradient(
+        45deg,
+        rgba(236, 72, 153, 0.05),
+        rgba(236, 72, 153, 0.05) 2px,
+        transparent 2px,
+        transparent 10px
+      );
+    }
+    .bg-gradient-purple-stripe {
+      background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(139, 92, 246, 0.05),
+        rgba(139, 92, 246, 0.05) 2px,
+        transparent 2px,
+        transparent 10px
+      );
+    }
+  </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-8">
+<!-- BEGIN: MainContent -->
+<main class="w-full max-w-6xl mx-auto">
+<div class="bg-white rounded-3xl overflow-hidden border border-gray-100 relative shadow-sm min-h-[600px] flex">
+<!-- Left Content Area -->
+<div class="w-1/3 p-12 relative z-10 flex flex-col justify-start bg-gradient-stripe">
+<div class="absolute bottom-0 left-0 w-full h-64 bg-gradient-to-tr from-pink-500/20 to-transparent"></div>
+<h2 class="text-4xl font-semibold text-slate-900 leading-tight mb-4 relative z-20">
+          Embed payments<br/>in your platform
+        </h2>
+</div>
+<!-- Right Dashboard Area -->
+<div class="w-2/3 bg-gray-50/50 p-8 relative overflow-hidden bg-gradient-purple-stripe">
+<div class="absolute top-0 right-0 w-full h-64 bg-gradient-to-bl from-purple-500/20 to-transparent"></div>
+<!-- Expand Button -->
+<div class="absolute top-8 right-8 z-20">
+<button class="bg-white p-2 rounded-lg shadow-sm border border-gray-100 text-gray-500 hover:text-gray-700">
+<svg fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16" xmlns="http://www.w3.org/2000/svg"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" x2="14" y1="3" y2="10"></line><line x1="3" x2="10" y1="21" y2="14"></line></svg>
+</button>
+</div>
+<!-- Browser Mockup -->
+<div class="mock-browser bg-white rounded-xl overflow-hidden relative z-10 ml-12 mt-4">
+<!-- Browser Header -->
+<div class="bg-gray-50 border-b border-gray-100 p-3 flex items-center gap-4">
+<div class="flex gap-1.5 ml-2">
+<div class="w-3 h-3 rounded-full bg-gray-300"></div>
+<div class="w-3 h-3 rounded-full bg-gray-300"></div>
+<div class="w-3 h-3 rounded-full bg-gray-300"></div>
+</div>
+<div class="flex-1 max-w-md mx-auto bg-gray-100/80 rounded-md py-1.5 px-4 flex items-center justify-center text-xs text-gray-500">
+<svg class="w-3 h-3 mr-2" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+              dashboard.zenflow.com
+            </div>
+</div>
+<!-- Browser Content -->
+<div class="flex h-[450px]">
+<!-- Sidebar -->
+<div class="w-48 border-r border-gray-100 p-4">
+<div class="flex items-center gap-2 text-slate-800 font-medium mb-6">
+<div class="w-6 h-6 rounded bg-pink-100 flex items-center justify-center text-pink-500">
+<svg class="w-4 h-4" fill="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M11.645 20.91l-.007-.003-.022-.012a15.247 15.247 0 01-.383-.218 25.18 25.18 0 01-4.244-3.17C4.688 15.36 2.25 12.174 2.25 8.25 2.25 5.322 4.714 3 7.688 3A5.5 5.5 0 0112 5.052 5.5 5.5 0 0116.313 3c2.973 0 5.437 2.322 5.437 5.25 0 3.925-2.438 7.111-4.739 9.256a25.175 25.175 0 01-4.244 3.17 15.247 15.247 0 01-.383.219l-.022.012-.007.004-.003.001a.752.752 0 01-.704 0l-.003-.001z"></path></svg>
+</div>
+                Zenflow
+              </div>
+</div>
+<!-- Main Dashboard -->
+<div class="flex-1 p-8">
+<h3 class="text-xl font-semibold text-slate-900 mb-6">Connected Accounts</h3>
+<!-- Table -->
+<div class="w-full text-sm">
+<div class="grid grid-cols-4 gap-4 pb-3 border-b border-gray-200 text-gray-500 font-medium">
+<div class="col-span-1">Accounts</div>
+<div class="col-span-1">Account country</div>
+<div class="col-span-1">Payment balance (USD)</div>
+<div class="col-span-1 text-right">Volume (USD)</div>
+</div>
+<div class="divide-y divide-gray-100">
+<!-- Row 1 -->
+<div class="grid grid-cols-4 gap-4 py-3 items-center">
+<div class="col-span-1 flex items-center gap-2 font-medium text-slate-800">
+<div class="w-6 h-6 rounded-full bg-orange-100 flex items-center justify-center text-orange-600 text-[10px]">≈</div>
+                      Vital Flow
+                    </div>
+<div class="col-span-1 text-gray-500">Canada</div>
+<div class="col-span-1 text-gray-500">$8,348.00</div>
+<div class="col-span-1 text-right text-gray-500">$71,562.98</div>
+</div>
+<!-- Row 2 -->
+<div class="grid grid-cols-4 gap-4 py-3 items-center">
+<div class="col-span-1 flex items-center gap-2 font-medium text-slate-800">
+<div class="w-6 h-6 rounded-full bg-indigo-100 flex items-center justify-center text-indigo-600 text-[10px]">△</div>
+                      Daybreak Yoga
+                    </div>
+<div class="col-span-1 text-gray-500">United States</div>
+<div class="col-span-1 text-gray-500">$1,502.00</div>
+<div class="col-span-1 text-right text-gray-500">$8,879.00</div>
+</div>
+<!-- Row 3 -->
+<div class="grid grid-cols-4 gap-4 py-3 items-center">
+<div class="col-span-1 flex items-center gap-2 font-medium text-slate-800">
+<div class="w-6 h-6 rounded-full bg-yellow-400 flex items-center justify-center text-white text-xs font-bold">S</div>
+                      Sacred Space
+                    </div>
+<div class="col-span-1 text-gray-500">UK</div>
+<div class="col-span-1 text-gray-500">$1,247.00</div>
+<div class="col-span-1 text-right text-gray-500">$24,569.09</div>
+</div>
+<!-- Row 4 -->
+<div class="grid grid-cols-4 gap-4 py-3 items-center">
+<div class="col-span-1 flex items-center gap-2 font-medium text-slate-800">
+<div class="w-6 h-6 rounded-full bg-orange-500 flex items-center justify-center text-white text-xs font-bold">J</div>
+                      Jackson Hot Yoga
+                    </div>
+<div class="col-span-1 text-gray-500">Australia</div>
+<div class="col-span-1 text-gray-500">$3,660.00</div>
+<div class="col-span-1 text-right text-gray-500">$12,643.30</div>
+</div>
+<!-- Row 5 -->
+<div class="grid grid-cols-4 gap-4 py-3 items-center">
+<div class="col-span-1 flex items-center gap-2 font-medium text-slate-800">
+<div class="w-6 h-6 rounded-full bg-gradient-to-br from-pink-400 to-purple-500"></div>
+                      Harmony Flow
+                    </div>
+<div class="col-span-1 text-gray-500">United States</div>
+<div class="col-span-1 text-gray-500">$30,930.00</div>
+<div class="col-span-1 text-right text-gray-500">$294,669.65</div>
+</div>
+<!-- Row 6 -->
+<div class="grid grid-cols-4 gap-4 py-3 items-center">
+<div class="col-span-1 flex items-center gap-2 font-medium text-slate-800">
+<div class="w-6 h-6 rounded-full bg-blue-500 flex items-center justify-center text-white text-xs font-bold">B</div>
+                      Balance at Brunch
+                    </div>
+<div class="col-span-1 text-gray-500">Canada</div>
+<div class="col-span-1 text-gray-500">$335.00</div>
+<div class="col-span-1 text-right text-gray-500">$3,650.36</div>
+</div>
+<!-- Row 7 -->
+<div class="grid grid-cols-4 gap-4 py-3 items-center">
+<div class="col-span-1 flex items-center gap-2 font-medium text-slate-800">
+<div class="w-6 h-6 rounded-full bg-gray-900 flex items-center justify-center text-white text-[10px]">❖</div>
+                      Breathline Studio
+                    </div>
+<div class="col-span-1 text-gray-500">United States</div>
+<div class="col-span-1 text-gray-500">$2,245.00</div>
+<div class="col-span-1 text-right text-gray-500">$8,608.00</div>
+</div>
+<!-- Row 8 -->
+<div class="grid grid-cols-4 gap-4 py-3 items-center">
+<div class="col-span-1 flex items-center gap-2 font-medium text-slate-800">
+<div class="w-6 h-6 rounded-full bg-orange-100 flex items-center justify-center text-orange-500 text-xs">🔥</div>
+                      Quiet Fire Yoga
+                    </div>
+<div class="col-span-1 text-gray-500">UK</div>
+<div class="col-span-1 text-gray-500">$388.00</div>
+<div class="col-span-1 text-right text-gray-500">$1,568.87</div>
+</div>
+<!-- Row 9 -->
+<div class="grid grid-cols-4 gap-4 py-3 items-center">
+<div class="col-span-1 flex items-center gap-2 font-medium text-slate-800">
+<div class="w-6 h-6 rounded-full bg-orange-500 flex items-center justify-center text-white text-xs font-bold">Z</div>
+                      Zenith Zen
+                    </div>
+<div class="col-span-1 text-gray-500">Australia</div>
+<div class="col-span-1 text-gray-500">$660.00</div>
+<div class="col-span-1 text-right text-gray-500">$1,643.30</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Overlapping Receipt Card -->
+<div class="absolute left-64 top-40 z-30 receipt-card bg-white rounded-2xl p-6 w-[320px]">
+<div class="flex items-center gap-3 mb-6">
+<div class="w-8 h-8 rounded-full bg-orange-50 flex items-center justify-center text-orange-500 text-lg">
+            🔥
+          </div>
+<h4 class="font-semibold text-slate-900">Quiet Fire Yoga</h4>
+</div>
+<div class="mb-6">
+<p class="font-medium text-slate-900 mb-1">Thank you!</p>
+<p class="text-sm text-gray-500">Your payment was successful.</p>
+</div>
+<div class="space-y-4 text-sm">
+<div class="flex justify-between items-center py-2 border-b border-gray-100">
+<span class="text-gray-500">Order number</span>
+<span class="font-medium text-gray-400">#194756</span>
+</div>
+<div class="flex justify-between items-center py-2 border-b border-gray-100">
+<span class="text-gray-500">Date</span>
+<span class="font-medium text-gray-400">Feb 20</span>
+</div>
+<div class="flex justify-between items-center py-2 border-b border-gray-100">
+<span class="text-gray-500">Payment method</span>
+<div class="w-6 h-4 bg-emerald-500 rounded flex items-center justify-center">
+<svg class="w-3 h-3 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M9 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</div>
+</div>
+<div class="flex justify-between items-center py-2">
+<span class="text-gray-400 font-medium">Your purchase</span>
+<span class="font-semibold text-gray-300">£22.00</span>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- END: MainContent -->
+<!-- Floating Chat Button -->
+<div class="fixed bottom-8 right-8">
+<button class="w-14 h-14 bg-white rounded-2xl shadow-lg border border-gray-100 flex items-center justify-center text-indigo-500 hover:text-indigo-600 transition-colors">
+<svg fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+</button>
+</div>
+</body></html>

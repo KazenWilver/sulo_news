@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Agregador de Notícias Inteligente — Notícias do mundo organizadas por categorias com análise de sentimento.">
-    <title>Notícias — Agregador de Notícias</title>
+    <meta name="description" content="NewsAgg — Agregador de Notícias Inteligente com análise de sentimento e feed personalizado.">
+    <title>NewsAgg — Agregador de Notícias Inteligente</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body data-page="index">
@@ -12,7 +12,10 @@
     <!-- Navbar -->
     <nav class="navbar">
         <div class="navbar-inner">
-            <a href="/" class="navbar-brand"><span>📰</span> NewsAgg</a>
+            <a href="/" class="navbar-brand">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 22h16a2 2 0 002-2V4a2 2 0 00-2-2H8a2 2 0 00-2 2v16a2 2 0 01-2 2zm0 0a2 2 0 01-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6z"/></svg>
+                NewsAgg
+            </a>
             <div class="navbar-links" id="authLinks"></div>
             <div style="display:flex;align-items:center;gap:0.5rem;">
                 <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()" title="Alternar tema">🌙</button>
@@ -23,20 +26,21 @@
 
     <!-- Main Content -->
     <main class="container">
-        <div class="page-header">
-            <h1>📰 Últimas Notícias</h1>
-            <p>Notícias actualizadas com análise de sentimento inteligente</p>
-        </div>
-
-        <!-- Search Bar -->
-        <div class="search-bar">
-            <input type="text" id="searchInput" placeholder="🔍 Pesquisar notícias por palavra-chave..." oninput="handleSearch(this)">
-            <button class="btn btn-primary" onclick="loadNews(false, document.getElementById('searchInput').value)">Pesquisar</button>
-        </div>
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="hero-text">
+                <h1>Últimas Notícias</h1>
+                <p id="feedSubtitle">Notícias actualizadas com análise de sentimento inteligente</p>
+            </div>
+            <div class="search-bar">
+                <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+                <input type="text" id="searchInput" placeholder="Pesquisar notícias por palavra-chave..." oninput="handleSearch(this)">
+            </div>
+        </section>
 
         <!-- Category Filter -->
         <div class="filter-bar" id="filterBar">
-            <span class="filter-label">A carregar categorias...</span>
+            <span class="filter-label">Categorias</span>
         </div>
 
         <!-- News Grid -->
@@ -53,7 +57,10 @@
 
     <!-- Footer -->
     <footer class="site-footer">
-        <div class="footer-brand">📰 NewsAgg — Agregador de Notícias Inteligente</div>
+        <div class="footer-brand">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline;vertical-align:middle;margin-right:4px;"><path d="M4 22h16a2 2 0 002-2V4a2 2 0 00-2-2H8a2 2 0 00-2 2v16a2 2 0 01-2 2zm0 0a2 2 0 01-2-2v-9c0-1.1.9-2 2-2h2"/></svg>
+            NewsAgg — Agregador de Notícias Inteligente
+        </div>
         <div class="footer-members">Willfredy Vieira Dias · Manuel Sulo · Adelino Dovala · Eduarda Manuel</div>
         <div>Engenharia de Software II — ISPTEC 2025/2026</div>
     </footer>

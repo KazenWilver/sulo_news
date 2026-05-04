@@ -81,7 +81,7 @@ function updateNavbar(user) {
     if (!authLinks) return;
     if (user) {
         authLinks.innerHTML = `
-            <span class="user-name">👤 ${user.full_name.split(' ')[0]}</span>
+            <span class="user-name">${user.full_name.split(' ')[0]}</span>
             <a href="/index.html" class="${isPage('index') ? 'active' : ''}">Notícias</a>
             <a href="/favorites.html" class="${isPage('favorites') ? 'active' : ''}">Favoritos</a>
             <a href="/settings.html" class="${isPage('settings') ? 'active' : ''}">Definições</a>
@@ -384,7 +384,7 @@ async function loadNews(append = false, searchQuery = null) {
 }
 
 function updateFeedInfo(data, count) {
-    const header = document.querySelector('.page-header p');
+    const header = document.getElementById('feedSubtitle');
     if (!header) return;
 
     if (data.personalized) {
