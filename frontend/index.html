@@ -28,6 +28,12 @@
             <p>Notícias actualizadas com análise de sentimento inteligente</p>
         </div>
 
+        <!-- Search Bar -->
+        <div class="search-bar">
+            <input type="text" id="searchInput" placeholder="🔍 Pesquisar notícias por palavra-chave..." oninput="handleSearch(this)">
+            <button class="btn btn-primary" onclick="loadNews(false, document.getElementById('searchInput').value)">Pesquisar</button>
+        </div>
+
         <!-- Category Filter -->
         <div class="filter-bar" id="filterBar">
             <span class="filter-label">A carregar categorias...</span>
@@ -44,6 +50,13 @@
         <!-- Pagination -->
         <div class="pagination" id="pagination"></div>
     </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="footer-brand">📰 NewsAgg — Agregador de Notícias Inteligente</div>
+        <div class="footer-members">Willfredy Vieira Dias · Manuel Sulo · Adelino Dovala · Eduarda Manuel</div>
+        <div>Engenharia de Software II — ISPTEC 2025/2026</div>
+    </footer>
 
     <script src="app.js"></script>
     <script>initHomePage();</script>

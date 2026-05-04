@@ -191,16 +191,116 @@ async function initRegisterPage() {
     });
 }
 
+// ── Onboarding Modal ────────────────────────────────────────────────
+async function showOnboarding() {
+    const catRes = await api('/api/news/categories');
+    if (!catRes.ok) return false;
+
+    const categories = catRes.data.categories;
+    let selectedCats = new Set();
+
+    const overlay = document.createElement('div');
+    overlay.className = 'onboarding-overlay';
+    overlay.id = 'onboardingOverlay';
+
+    let chipsHtml = '';
+    categories.forEach(cat => {
+        chipsHtml += `<div class="category-chip" data-cat="${cat.name}" onclick="toggleChip(this)">
+            <span class="chip-emoji">${cat.emoji}</span>
+            <span>${cat.name}</span>
+        </div>`;
+    });
+
+    overlay.innerHTML = `
+        <div class="onboarding-modal">
+            <h2>👋 Bem-vindo ao NewsAgg!</h2>
+            <p class="modal-subtitle">Seleccione as categorias que mais lhe interessam para personalizar o seu feed de notícias.</p>
+            <p class="modal-hint">Escolha pelo menos 1 categoria</p>
+            <div class="category-chips">${chipsHtml}</div>
+            <div class="onboarding-actions">
+                <button class="btn btn-primary" id="onboardingBtn" onclick="saveOnboarding()" disabled>Começar a ler →</button>
+            </div>
+        </div>
+    `;
+
+    document.body.appendChild(overlay);
+    return true;
+}
+
+function toggleChip(chip) {
+    chip.classList.toggle('selected');
+    const selected = document.querySelectorAll('.category-chip.selected');
+    const btn = document.getElementById('onboardingBtn');
+    if (btn) {
+        btn.disabled = selected.length === 0;
+        btn.textContent = selected.length > 0
+            ? `Começar com ${selected.length} categoria${selected.length > 1 ? 's' : ''} →`
+            : 'Começar a ler →';
+    }
+}
+
+async function saveOnboarding() {
+    const selected = document.querySelectorAll('.category-chip.selected');
+    const categories = Array.from(selected).map(c => c.dataset.cat);
+
+    if (categories.length === 0) {
+        showToast('Seleccione pelo menos 1 categoria.', 'warning');
+        return;
+    }
+
+    const res = await api('/api/preferences', {
+        method: 'POST',
+        body: { categories }
+    });
+
+    if (res.ok) {
+        const overlay = document.getElementById('onboardingOverlay');
+        if (overlay) {
+            overlay.style.animation = 'fadeIn 0.3s ease reverse';
+            setTimeout(() => overlay.remove(), 300);
+        }
+        showToast(`Preferências guardadas! Feed personalizado com ${categories.length} categorias.`);
+        await loadNews();
+    } else {
+        showToast('Erro ao guardar preferências.', 'error');
+    }
+}
+
 // ── Home Page (News Feed) ───────────────────────────────────────────
 let currentCategory = null;
 let currentNextPage = null;
+let searchTimeout = null;
 
 async function initHomePage() {
     const auth = await checkAuth();
     updateNavbar(auth.authenticated ? auth.user : null);
 
     await loadCategories();
+
+    // Check onboarding for authenticated users
+    if (auth.authenticated) {
+        const prefRes = await api('/api/preferences');
+        if (prefRes.ok && prefRes.data.preferences.length === 0) {
+            await showOnboarding();
+            return; // Don't load news yet, onboarding will trigger it
+        }
+    }
+
     await loadNews();
+}
+
+function handleSearch(input) {
+    clearTimeout(searchTimeout);
+    searchTimeout = setTimeout(() => {
+        const query = input.value.trim();
+        if (query.length >= 2) {
+            currentNextPage = null;
+            loadNews(false, query);
+        } else if (query.length === 0) {
+            currentNextPage = null;
+            loadNews();
+        }
+    }, 500);
 }
 
 async function loadCategories() {
@@ -213,7 +313,7 @@ async function loadCategories() {
     let html = '<span class="filter-label">Categorias:</span>';
     html += `<button class="filter-btn active" onclick="filterNews(null, this)">Todas</button>`;
     res.data.categories.forEach(cat => {
-        html += `<button class="filter-btn" onclick="filterNews('${cat}', this)">${cat}</button>`;
+        html += `<button class="filter-btn" onclick="filterNews('${cat.name}', this)">${cat.emoji} ${cat.name}</button>`;
     });
     bar.innerHTML = html;
 }
@@ -222,6 +322,10 @@ async function filterNews(category, btn) {
     currentCategory = category;
     currentNextPage = null;
 
+    // Clear search
+    const searchInput = document.getElementById('searchInput');
+    if (searchInput) searchInput.value = '';
+
     // Update active button
     document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
     if (btn) btn.classList.add('active');
@@ -229,7 +333,7 @@ async function filterNews(category, btn) {
     await loadNews();
 }
 
-async function loadNews(append = false) {
+async function loadNews(append = false, searchQuery = null) {
     const grid = document.getElementById('newsGrid');
     if (!grid) return;
 
@@ -241,6 +345,7 @@ async function loadNews(append = false) {
     const params = new URLSearchParams();
     if (currentCategory) params.set('category', currentCategory);
     if (currentNextPage && append) params.set('page', currentNextPage);
+    if (searchQuery) params.set('q', searchQuery);
     if (params.toString()) url += '?' + params.toString();
 
     const res = await api(url);
@@ -250,29 +355,45 @@ async function loadNews(append = false) {
     if (!res.ok || res.data.error && (!res.data.articles || res.data.articles.length === 0)) {
         grid.innerHTML = `<div class="empty-state"><div class="empty-icon">📡</div><h3>${res.data.error || 'Erro ao carregar notícias'}</h3><p>Tente novamente mais tarde.</p></div>`;
         updatePagination(null);
+        updateFeedInfo(res.data);
         return;
     }
 
     const articles = res.data.articles || [];
     if (articles.length === 0) {
-        grid.innerHTML = '<div class="empty-state"><div class="empty-icon">📰</div><h3>Nenhuma notícia encontrada</h3><p>Tente outra categoria.</p></div>';
+        grid.innerHTML = '<div class="empty-state"><div class="empty-icon">📰</div><h3>Nenhuma notícia encontrada</h3><p>Tente outra categoria ou pesquisa.</p></div>';
         updatePagination(null);
+        updateFeedInfo(res.data);
         return;
     }
 
-    // Analyze sentiment for each article
-    const sentimentPromises = articles.map(a =>
-        api('/api/ai/sentiment', { method: 'POST', body: { title: a.title, description: a.description } })
-    );
-    const sentiments = await Promise.all(sentimentPromises);
+    // Batch sentiment analysis (1 request instead of N)
+    const batchRes = await api('/api/ai/sentiment/batch', {
+        method: 'POST',
+        body: { articles: articles.map(a => ({ title: a.title, description: a.description })) }
+    });
+    const sentiments = batchRes.ok ? batchRes.data.sentiments : articles.map(() => ({ label: 'Neutra', emoji: '🟡' }));
 
     articles.forEach((article, i) => {
-        const sentiment = sentiments[i].ok ? sentiments[i].data : { label: 'Neutra', emoji: '🟡' };
-        grid.innerHTML += renderCard(article, sentiment);
+        grid.innerHTML += renderCard(article, sentiments[i]);
     });
 
     currentNextPage = res.data.nextPage;
     updatePagination(currentNextPage);
+    updateFeedInfo(res.data, articles.length);
+}
+
+function updateFeedInfo(data, count) {
+    const header = document.querySelector('.page-header p');
+    if (!header) return;
+
+    if (data.personalized) {
+        header.innerHTML = `Feed personalizado com base nas suas preferências <span class="feed-badge">✨ Personalizado</span>`;
+    } else if (data.search) {
+        header.innerHTML = `Resultados da pesquisa${count ? ` — ${count} artigos encontrados` : ''}`;
+    } else {
+        header.innerHTML = `Notícias actualizadas com análise de sentimento inteligente${count ? ` — ${count} artigos` : ''}`;
+    }
 }
 
 function renderCard(article, sentiment) {
@@ -290,7 +411,7 @@ function renderCard(article, sentiment) {
         ${image}
         <div class="card-body">
             <div class="card-meta">
-                <span class="card-source">${article.source || 'Fonte desconhecida'}</span>
+                <span class="card-source">${article.source_name || article.source || 'Fonte desconhecida'}</span>
                 <span>${date}</span>
             </div>
             <h3 class="card-title"><a href="${article.url}" target="_blank" rel="noopener">${article.title}</a></h3>
@@ -376,12 +497,16 @@ async function initFavoritesPage() {
         return;
     }
 
-    for (const fav of favs) {
-        const sentRes = await api('/api/ai/sentiment', { method: 'POST', body: { title: fav.title, description: fav.description } });
-        const sentiment = sentRes.ok ? sentRes.data : { label: 'Neutra', emoji: '🟡' };
+    // Batch sentiment for favorites
+    const batchRes = await api('/api/ai/sentiment/batch', {
+        method: 'POST',
+        body: { articles: favs.map(f => ({ title: f.title, description: f.description })) }
+    });
+    const sentiments = batchRes.ok ? batchRes.data.sentiments : favs.map(() => ({ label: 'Neutra', emoji: '🟡' }));
 
-        grid.innerHTML += renderFavoriteCard(fav, sentiment);
-    }
+    favs.forEach((fav, i) => {
+        grid.innerHTML += renderFavoriteCard(fav, sentiments[i]);
+    });
 }
 
 function renderFavoriteCard(fav, sentiment) {
@@ -421,7 +546,6 @@ async function removeFavorite(id, btn) {
         setTimeout(() => card.remove(), 200);
         showToast('Artigo removido dos favoritos.');
 
-        // Check if grid is now empty
         setTimeout(() => {
             const grid = document.getElementById('favGrid');
             if (grid && grid.children.length === 0) {
@@ -439,7 +563,6 @@ async function initSettingsPage() {
     if (!user) return;
     updateNavbar(user);
 
-    // Load available categories
     const catRes = await api('/api/news/categories');
     const prefRes = await api('/api/preferences');
 
@@ -451,11 +574,11 @@ async function initSettingsPage() {
 
     grid.innerHTML = '';
     categories.forEach(cat => {
-        const checked = userPrefs.includes(cat);
+        const checked = userPrefs.includes(cat.name);
         grid.innerHTML += `
         <label class="settings-item ${checked ? 'selected' : ''}">
-            <input type="checkbox" value="${cat}" ${checked ? 'checked' : ''} onchange="toggleSettingsItem(this)">
-            <span>${cat}</span>
+            <input type="checkbox" value="${cat.name}" ${checked ? 'checked' : ''} onchange="toggleSettingsItem(this)">
+            <span>${cat.emoji} ${cat.name}</span>
         </label>`;
     });
 }

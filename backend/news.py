@@ -2,8 +2,8 @@
 news.py — Módulo de consumo da API NewsData.io.
 Normaliza os dados para um formato interno independente do fornecedor.
 Rotas:
-    GET /api/news?category=<cat>&page=<token>  — lista de notícias
-    GET /api/news/categories                    — categorias disponíveis
+    GET /api/news?category=<cat>&page=<token>&q=<keyword>  — lista de notícias
+    GET /api/news/categories                                — categorias disponíveis
 """
 
 import os
@@ -16,13 +16,26 @@ from database.db import get_db
 
 news_bp = Blueprint('news', __name__)
 
-# Categorias disponíveis na NewsData.io
-CATEGORIES = [
-    'business', 'crime', 'domestic', 'education', 'entertainment',
-    'environment', 'food', 'health', 'lifestyle', 'other',
-    'politics', 'science', 'sports', 'technology', 'top',
-    'tourism', 'world'
-]
+# Categorias disponíveis na NewsData.io (com emojis para o frontend)
+CATEGORIES = {
+    'business': '💼',
+    'crime': '🔍',
+    'domestic': '🏠',
+    'education': '📚',
+    'entertainment': '🎬',
+    'environment': '🌍',
+    'food': '🍔',
+    'health': '🏥',
+    'lifestyle': '✨',
+    'other': '📋',
+    'politics': '🏛️',
+    'science': '🔬',
+    'sports': '⚽',
+    'technology': '💻',
+    'top': '🔥',
+    'tourism': '✈️',
+    'world': '🌐'
+}
 
 
 def _get_api_config():
@@ -40,10 +53,20 @@ def _normalize_article(raw, default_category=None):
     elif default_category:
         category = default_category
 
+    title = raw.get('title', '').strip()
+    description = raw.get('description', '') or ''
+
+    # Filtrar artigos de baixa qualidade
+    if not title or len(title) < 15:
+        return None
+    if not description or len(description.strip()) < 20:
+        return None
+
     return {
-        'title': raw.get('title', 'Sem título'),
-        'description': raw.get('description', '') or '',
+        'title': title,
+        'description': description.strip(),
         'source': raw.get('source_id', raw.get('source_name', 'Desconhecida')),
+        'source_name': raw.get('source_name', ''),
         'published_at': raw.get('pubDate', ''),
         'url': raw.get('link', '#'),
         'image_url': raw.get('image_url', None),
@@ -51,7 +74,7 @@ def _normalize_article(raw, default_category=None):
     }
 
 
-def get_news(category=None, page=None):
+def get_news(category=None, page=None, query=None):
     """
     Faz pedido à NewsData.io API e retorna artigos normalizados.
     Retorna: (articles_list, next_page_token, error_message)
@@ -61,12 +84,19 @@ def get_news(category=None, page=None):
     if not api_key or api_key == 'YOUR_NEWSDATA_IO_KEY_HERE':
         return [], None, 'Chave da API não configurada. Configure NEWS_API_KEY no ficheiro .env.'
 
-    params = {'apikey': api_key, 'language': 'en'}
+    params = {
+        'apikey': api_key,
+        'language': 'en',
+        'removeduplicate': 1,
+        'prioritydomain': 'top'
+    }
 
     if category and category in CATEGORIES:
         params['category'] = category
     if page:
         params['page'] = page
+    if query and query.strip():
+        params['q'] = query.strip()
 
     try:
         response = requests.get(api_url, params=params, timeout=15)
@@ -88,7 +118,13 @@ def get_news(category=None, page=None):
         if not results:
             return [], None, None
 
-        articles = [_normalize_article(a, category) for a in results if a.get('title')]
+        # Normalizar e filtrar artigos de baixa qualidade
+        articles = []
+        for a in results:
+            normalized = _normalize_article(a, category)
+            if normalized:
+                articles.append(normalized)
+
         next_page = data.get('nextPage', None)
 
         return articles, next_page, None
@@ -108,8 +144,22 @@ def api_news():
     """Rota para obter notícias, com personalização se autenticado."""
     category = request.args.get('category', None)
     page = request.args.get('page', None)
+    query = request.args.get('q', None)
 
-    # Personalização: se autenticado e sem filtro, priorizar preferências
+    # Se há pesquisa, ignorar personalização
+    if query:
+        articles, next_page, error = get_news(category=category, page=page, query=query)
+        if error and not articles:
+            return jsonify({'articles': [], 'nextPage': None, 'error': error}), 200
+        return jsonify({
+            'articles': articles,
+            'nextPage': next_page,
+            'personalized': False,
+            'search': True,
+            'error': error
+        }), 200
+
+    # Personalização: se autenticado e sem filtro de categoria, priorizar preferências
     if 'user_id' in session and not category:
         db = get_db()
         prefs = db.execute(
@@ -157,5 +207,6 @@ def api_news():
 
 @news_bp.route('/api/news/categories', methods=['GET'])
 def api_categories():
-    """Retorna lista de categorias disponíveis."""
-    return jsonify({'categories': CATEGORIES}), 200
+    """Retorna lista de categorias disponíveis com emojis."""
+    categories_list = [{'name': k, 'emoji': v} for k, v in CATEGORIES.items()]
+    return jsonify({'categories': categories_list}), 200

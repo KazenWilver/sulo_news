@@ -154,6 +154,31 @@ Resultado:
   - Repositório remoto adicionado: https://github.com/KazenWilver/sulo_news.git
   - Branch renomeada para main e push efectuado para o GitHub
 
+Prompt 9 (Melhorias abrangentes da aplicação):
+"Olhando para o site, que mais coisas deveriam estar presentes ou melhoradas
+ ou acrescentadas para o website ficar incrivelmente completo. Primeiro é que
+ ele dá muitas notícias aleatórias e estranhas, poderiamos melhorar isso.
+ Segundo, o tipo de notícia que vai aparecer vai depender dos gostos do
+ utilizador, ou seja, quando ele fizer login pela primeira vez, ele deve
+ receber o card ou caixa onde será pedido para ele escolher categorias e
+ gostos, com base no que ele selecionar, as notícias serão daquele tipo."
+
+Resultado — 5 melhorias implementadas:
+  1. Onboarding Modal: quando o utilizador faz login pela primeira vez sem
+     preferências, aparece um modal elegante para seleccionar categorias
+     (com emojis). Apenas após guardar é que vê o feed personalizado.
+  2. Qualidade das Notícias: adicionados parâmetros prioritydomain=top e
+     removeduplicate=1 à API. Filtros de qualidade (título > 15 chars,
+     descrição > 20 chars) eliminam artigos irrelevantes.
+  3. Barra de Pesquisa: campo de pesquisa por palavra-chave com debounce
+     de 500ms no topo da página principal. Suporte a query na API.
+  4. Footer com Créditos: todas as 5 páginas têm footer com nomes do grupo,
+     disciplina e ano lectivo.
+  5. Batch Sentiment Analysis: nova rota /api/ai/sentiment/batch reduz ~10
+     requests para 1 ao carregar notícias. Badge "Personalizado" no header.
+  - Ficheiros modificados: news.py, ai_feature.py, app.js, style.css,
+    index.html, login.html, register.html, favorites.html, settings.html
+
 ================================================================================
 FIM DOS PROMPTS
 ================================================================================

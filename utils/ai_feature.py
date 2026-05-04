@@ -2,8 +2,9 @@
 ai_feature.py — Funcionalidade inteligente: Análise de Sentimento (VADER).
 100% local, sem API externa, sem custos.
 
-Rota:
-    POST /api/ai/sentiment  — recebe {title, description} → {label, score, emoji}
+Rotas:
+    POST /api/ai/sentiment       — recebe {title, description} → {label, score, emoji}
+    POST /api/ai/sentiment/batch — recebe {articles: [...]} → [{label, score, emoji}, ...]
 """
 
 from flask import Blueprint, request, jsonify
@@ -72,3 +73,24 @@ def api_sentiment():
 
     result = analyze_sentiment(title, description)
     return jsonify(result), 200
+
+
+@ai_bp.route('/api/ai/sentiment/batch', methods=['POST'])
+def api_sentiment_batch():
+    """Rota para analisar sentimento de múltiplos artigos de uma vez."""
+    data = request.get_json()
+    if not data or 'articles' not in data:
+        return jsonify({'error': 'Lista de artigos em falta.'}), 400
+
+    articles = data['articles']
+    if not isinstance(articles, list):
+        return jsonify({'error': 'Formato inválido.'}), 400
+
+    results = []
+    for article in articles:
+        title = article.get('title', '')
+        description = article.get('description', '')
+        sentiment = analyze_sentiment(title, description)
+        results.append(sentiment)
+
+    return jsonify({'sentiments': results}), 200
