@@ -97,6 +97,52 @@ Observações:
   - O frontend usa fetch() com credenciais same-origin para sessões Flask.
   - Nenhum código foi alterado manualmente após a geração.
 
+Prompt 4 (Repositório Git e correcção de execução):
+"Crie um repositório git para salvar as alterações a partir de agora. E diga
+ como executar o projecto da melhor maneira possível para evitar o erro:
+ ModuleNotFoundError: No module named 'flask'"
+
+Resultado:
+  - Repositório Git inicializado com git init
+  - Primeiro commit com 25 ficheiros: "feat: estrutura base do projecto e
+    implementação completa (Fases 0-7)"
+  - Explicação: o erro ocorria por usar o Python do sistema em vez do
+    ambiente virtual. Solução: usar .\venv\Scripts\python backend/app.py
+    ou activar o venv primeiro com .\venv\Scripts\activate
+
+Prompt 5 (Verificação da chave API):
+"Já coloquei a api: pub_ac3a5bbf4ce34c2dace93fbf1de09a6a no env e mesmo
+ assim continua a dar a mensagem para colocar api, o que se passa?"
+
+Resultado:
+  - Verificado que a chave estava correctamente no .env
+  - Diagnóstico: o servidor precisava de ser reiniciado para recarregar
+    as variáveis de ambiente do .env via python-dotenv
+  - O servidor foi reiniciado com .\venv\Scripts\python backend/app.py
+
+Prompt 6 (Documentação da API e repositório Python):
+"Tens a documentação em txt aqui para consultar e verificar o porque é que
+ a api não está a funcionar neste documento: api_documentation.txt
+ também tens este repositório que pode ajudar-nos a resolver o problema,
+ explora ele: https://github.com/newsdataapi/python-client"
+
+Resultado:
+  - Consultada a documentação oficial da NewsData.io (7083 linhas)
+  - Explorado o repositório oficial do cliente Python (newsdataapi)
+  - Identificado o bug crítico: o endpoint usado era /api/1/news (inexistente)
+    mas a documentação oficial indica /api/1/latest para notícias recentes
+  - Correcção aplicada em:
+    * .env: NEWS_API_URL=https://newsdata.io/api/1/latest
+    * backend/news.py: URL default actualizado para /api/1/latest
+  - Teste directo confirmou: Status 200, 183337 resultados, API funcional
+
+Prompt 7 (Commits e continuação):
+"Faça os commits adequados, sempre faça os commits."
+
+Resultado:
+  - Commit com a correcção do endpoint da API
+  - Actualização do ficheiro de prompts utilizados
+
 ================================================================================
 FIM DOS PROMPTS
 ================================================================================

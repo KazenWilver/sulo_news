@@ -28,7 +28,7 @@ CATEGORIES = [
 def _get_api_config():
     """Carrega configuração da API a partir das variáveis de ambiente."""
     api_key = os.getenv('NEWS_API_KEY', '')
-    api_url = os.getenv('NEWS_API_URL', 'https://newsdata.io/api/1/news')
+    api_url = os.getenv('NEWS_API_URL', 'https://newsdata.io/api/1/latest')
     return api_key, api_url
 
 
